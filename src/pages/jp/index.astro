@@ -1,156 +1,236 @@
-
 ---
 import "../../styles/global.css";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
+import { readdirSync } from "node:fs";
+import { resolve } from "node:path";
+
+const imageFiles = readdirSync(resolve("public/images"));
+
+const works = [
+  {
+    title: "解体と窓",
+    href: "/jp/projects/disassembly-and-frames",
+    cover: "fujisaki-4.jpg",
+    photos: /^fujisaki-\d+\.jpe?g$/i,
+  },
+  {
+    title: "Technofossil Archive",
+    href: "/jp/projects/technofossilarchive",
+    cover: "TFA.gif",
+    photos: /^TFA-\d+\.jpe?g$/i,
+  },
+  {
+    title: "ENCOUNTERS 2026",
+    href: "/jp/projects/encounters",
+    cover: "work-02.gif",
+    photos: /^toda-\d+\.jpe?g$/i,
+  },
+  {
+    title: "解体と記憶",
+    href: "/jp/projects/disassembly",
+    cover: "work-01.gif",
+    photos: /^Aomori-(?:\d+|main)\.jpe?g$/i,
+  },
+  {
+    title: "Architecture Complexity Mapping",
+    subtitle: "Patterns of Architecture",
+    href: "/jp/projects/architecture-complexity-mapping",
+    cover: "work-03.gif",
+    photos: /^ACMPA-\d+\.jpe?g$/i,
+  },
+  {
+    title: "R/EVOLVE",
+    href: "/jp/projects/revolve",
+    cover: "work-04.gif",
+    photos: /^revolve-\d+\.jpe?g$/i,
+  },
+  {
+    title: "アフリカ屋のリノベーション",
+    href: "/jp/projects/africaya-renovation",
+    cover: "africaya.gif",
+    photos: /^africa-\d+\.(?:jpe?g|png)$/i,
+  },
+];
+
+const cards = works.map((work) => ({
+  ...work,
+  hoverPhotos: imageFiles
+    .filter((file) => work.photos.test(file) && file !== work.cover)
+    .map((file) => `/images/${file}`),
+}));
 ---
 
 <html lang="ja">
   <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0"
-    />
-
-    <title>
-      泉田剛 / Go Izumita — Artist &
-      Architectural Designer
-    </title>
+    <title>泉田剛 / Go Izumita — ポートフォリオ</title>
 
     <meta
       name="description"
-      content="泉田剛（Go Izumita）のポートフォリオサイト。建築、アート、解体と記憶をテーマに、解体と再構築による作品制作を行うアーティスト / 建築デザイナー。"
+      content="泉田剛のポートフォリオ。彫刻、インスタレーション、建築、空間デザイン、建築CGなどの作品を紹介。"
     />
 
-    <meta
-      property="og:title"
-      content="泉田剛 / Go Izumita"
-    />
-
+    <meta property="og:title" content="泉田剛 / Go Izumita" />
     <meta
       property="og:description"
-      content="Artist and Architectural Designer"
+      content="彫刻、インスタレーション、建築、空間デザインを手がける泉田剛のポートフォリオ。"
     />
-
-    <meta
-      property="og:image"
-      content="https://goizumita.com/images/og.jpg"
-    />
-
-    <meta
-      property="og:type"
-      content="website"
-    />
-
-    <meta
-      property="og:url"
-      content="https://goizumita.com/jp"
-    />
+    <meta property="og:image" content="https://goizumita.com/images/og.jpg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:url" content="https://goizumita.com/jp/" />
 
     <link rel="icon" href="/favicon.ico" />
-
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="48x48"
-      href="/favicon.png"
-    />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png" />
   </head>
 
   <body>
     <Header />
 
     <main class="home-grid">
-      <a
-        href="/jp/projects/technofossilarchive"
-        class="work-item"
-      >
-        <img
-          src="/images/TFA.gif"
-          alt="Technofossil Archive — 泉田剛"
-        />
+      {
+        cards.map((work) => (
+          <a
+            href={work.href}
+            class="work-item"
+            data-photos={JSON.stringify(work.hoverPhotos)}
+          >
+            <div class="work-media">
+              <img
+                class="base-image"
+                src={`/images/${work.cover}`}
+                alt=""
+              />
 
-        <div class="work-title">
-          Technofossil Archive
-        </div>
-      </a>
+              <div class="photo-layer" aria-hidden="true"></div>
 
-      <a
-        href="/jp/projects/encounters"
-        class="work-item"
-      >
-        <img
-          src="/images/work-02.gif"
-          alt="ENCOUNTERS — 泉田剛"
-        />
-
-        <div class="work-title">
-          ENCOUNTERS 2026
-        </div>
-      </a>
-
-      <a
-        href="/jp/projects/disassembly"
-        class="work-item"
-      >
-        <img
-          src="/images/work-01.gif"
-          alt="解体と記憶 — 泉田剛"
-        />
-
-        <div class="work-title">
-          解体と記憶
-        </div>
-      </a>
-
-      <a
-        href="/jp/projects/architecture-complexity-mapping"
-        class="work-item"
-      >
-        <img
-          src="/images/work-03.gif"
-          alt="Architecture Complexity Mapping — 泉田剛"
-        />
-
-        <div class="work-title">
-          Architecture Complexity
-          Mapping
-          <br />
-          Patterns of Architecture
-        </div>
-      </a>
-
-      <a
-        href="/jp/projects/revolve"
-        class="work-item"
-      >
-        <img
-          src="/images/work-04.gif"
-          alt="R/EVOLVE — 泉田剛"
-        />
-
-        <div class="work-title">
-          R/EVOLVE
-        </div>
-      </a>
-
-      <a
-        href="/jp/projects/africaya-renovation"
-        class="work-item"
-      >
-        <img
-          src="/images/africaya.gif"
-          alt="アフリカ屋のリノベーション — 泉田剛"
-        />
-
-        <div class="work-title">
-          アフリカ屋のリノベーション
-        </div>
-      </a>
+              <div class="work-title">
+                {work.title}
+                {work.subtitle && (
+                  <>
+                    <br />
+                    {work.subtitle}
+                  </>
+                )}
+              </div>
+            </div>
+          </a>
+        ))
+      }
     </main>
 
     <Footer />
+
+    <script>
+      const cards = document.querySelectorAll<HTMLElement>(
+        ".home-grid .work-item[data-photos]"
+      );
+
+      for (const card of cards) {
+        const photos: string[] = JSON.parse(card.dataset.photos ?? "[]");
+        const layer = card.querySelector<HTMLElement>(".photo-layer");
+
+        if (!layer || photos.length === 0) continue;
+
+        let lastShown = "";
+        let hoverId = 0;
+
+        card.addEventListener("pointerenter", async (event) => {
+          if (event.pointerType === "touch") return;
+
+          const currentHover = ++hoverId;
+          const choices = photos.length > 1
+            ? photos.filter((photo) => photo !== lastShown)
+            : photos;
+          const selected = choices[Math.floor(Math.random() * choices.length)];
+
+          const image = new Image();
+          image.alt = "";
+          image.src = selected;
+
+          try {
+            await image.decode();
+          } catch {
+            return;
+          }
+
+          // 読み込み中にカーソルが外れたら、元の画像を表示し続ける
+          if (currentHover !== hoverId) return;
+
+          layer.replaceChildren(image);
+          card.classList.add("show-photo");
+          lastShown = selected;
+        });
+
+        card.addEventListener("pointerleave", () => {
+          hoverId++;
+          card.classList.remove("show-photo");
+        });
+      }
+    </script>
   </body>
 </html>
+
+<style>
+  .home-grid > .work-item {
+    display: block;
+    align-self: start;
+    height: auto;
+    padding: 0;
+  }
+
+  .work-item > .work-media {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 3;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .work-media > .base-image,
+  .work-media > .photo-layer,
+  .photo-layer > :global(img) {
+    position: absolute;
+    inset: 0;
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .work-media > .base-image,
+  .photo-layer > :global(img) {
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .work-media > .photo-layer {
+    z-index: 1;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 400ms ease-in-out;
+  }
+
+  .work-item.show-photo .photo-layer {
+    opacity: 1;
+  }
+
+  .work-media > .work-title {
+    z-index: 2;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .work-media > .photo-layer {
+      transition: none;
+    }
+  }
+</style>

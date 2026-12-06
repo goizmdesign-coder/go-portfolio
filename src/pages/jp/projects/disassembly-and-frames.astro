@@ -1,0 +1,101 @@
+---
+import "../../../styles/global.css";
+import Header from "../../../components/Header.astro";
+import Footer from "../../../components/Footer.astro";
+import NextProject from "../../../components/NextProject.astro";
+
+const title = "解体と窓 — 泉田剛 / Go Izumita";
+const description =
+  "青森県藤崎町の農機具小屋を解体し、その部材で制作した彫刻《Texture Displaced》を小屋の跡地に戻した。岡本斗志貴による光のインスタレーションとともに、建物を使う人がいなくなった先の「人のあとに続く風景」を考える。";
+
+const photoExtension = "jpg";
+const photoNumbers = Array.from({ length: 69 }, (_, index) => index + 1);
+---
+
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta
+      property="og:url"
+      content="https://goizumita.com/jp/projects/disassembly-and-frames"
+    />
+
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png" />
+  </head>
+
+  <body>
+    <Header />
+
+    <main>
+      <h1>解体と窓</h1>
+
+      <p>
+        <em lang="en">Disassembly and Frames</em><br />
+        2026｜青森県藤崎町・旧農機具小屋跡地
+      </p>
+
+      <p>
+        人口減少が進み、建物を使う人がいなくなったあと、その建物はどのような形で土地に残り得るのか。私は「人のあとに続く風景」という主題を、青森県藤崎町にある祖父母の家の敷地から考えてきた。そこに建っていた農機具小屋を自分の手で解体し、木材や鉄板を組み直して制作したのが、26面体の彫刻《Texture Displaced》である。
+      </p>
+
+      <p>
+        前回の個展「解体と記憶」では、小屋にまつわるエピソードや、小屋に関わってきた人たちを紹介した。今回の「解体と窓」では、彫刻をもとの小屋の跡地に戻し、そうした来歴をあえて説明せずに展示した。そこを訪れた人の目に入るのは、風雨にさらされた木材や錆びた鉄板が、ひとつの幾何学的な形をつくって敷地に立っている光景である。
+      </p>
+
+      <p>
+        造形のモチーフのひとつに、先史時代の立石であるメンヒルがある。誰が何のためにそこに立てたのかを知らなくても、その形や置かれ方から、かつてこの土地に人がいたことを感じ取ることができる。小屋を知る人がいなくなり、家族のエピソードが伝わらなくなったとき、造形そのものがどこまでその存在を示せるのか。小屋のあった場所に彫刻がただ立っている、その遺跡のような不思議な見え方を通して、この問いを扱った。
+      </p>
+
+      <p>
+        彫刻の内側は光を受ける白い面で構成し、パネルの間に幅約10ミリの隙間を設けた。内部からは、その隙間越しに祖父母の家の敷地が見える。同じ隙間を通って、外からは自然光が差し込む。多面体の辺が、周囲の風景を切り取る窓であり、光を取り込む開口にもなる。英題の <em lang="en">Frames</em> は、この構造を指している。
+      </p>
+
+      <p>
+        内部の光のインスタレーションは岡本斗志貴が手がけた。出発点となったのは、小屋の解体中に撮影した記録写真である。屋根の鉄板を一枚外すと、残った屋根の下に細い光の線が現れた。岡本は、解体の進行に伴って変わる光の形や方向を写真から抽出し、白い内壁をゆっくりと移動する光として再構成した。昼は解体時の光をもとにつくった投影光と、同じ敷地にいま差している自然光が内壁に重なる。日が落ちると、内部の光がパネルの隙間から外へ漏れ、彫刻の輪郭が浮かび上がる。
+      </p>
+
+      <p>
+        内部を公開したのは2日間だけだった。かつての屋根や外壁にもう一度囲まれ、小屋が建っていた位置から外の風景を眺める。そのために人を迎え、最後に入口を閉じた。内部を開いてから再び閉じるまでの一連の行為を、小屋がこの土地につくっていた空間に別れを告げるための儀式と位置づけた。
+      </p>
+
+      <p lang="en"><strong>Members / Credits</strong></p>
+
+      <p>
+        泉田剛｜作品構想・彫刻制作<br />
+        岡本斗志貴｜光のインスタレーション<br />
+        工藤俊祐｜グラフィックデザイン<br />
+        矢澤飛鳥｜作品・展示風景の撮影
+      </p>
+
+      <p>
+        支援｜令和8年度 文化庁メディア芸術クリエイター育成支援事業（発表支援）
+      </p>
+
+      <p lang="en">Photo by Asuka Yazawa</p>
+
+      {
+        photoNumbers.map((number) => (
+          <img
+            src={`/images/fujisaki-${number}.${photoExtension}`}
+            alt={`「解体と窓」作品・展示風景 ${number}`}
+            loading={number === 1 ? "eager" : "lazy"}
+            decoding="async"
+          />
+        ))
+      }
+
+      <NextProject />
+    </main>
+
+    <Footer />
+  </body>
+</html>

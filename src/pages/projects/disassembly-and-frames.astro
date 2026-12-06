@@ -1,0 +1,138 @@
+---
+import "../../styles/global.css";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import NextProject from "../../components/NextProject.astro";
+
+const title = "Disassembly and Frames — Go Izumita / 泉田剛";
+const description =
+  "Go Izumita returned a sculpture made from a dismantled farm shed to its original site in Fujisaki, Aomori. Inside, a light installation by Toshiki Okamoto traced the sunlight that entered the shed as it was taken apart.";
+
+const photoExtension = "jpg";
+const photoNumbers = Array.from({ length: 69 }, (_, index) => index + 1);
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://goizumita.com/projects/disassembly-and-frames"
+    />
+
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png" />
+  </head>
+
+  <body>
+    <Header />
+
+    <main>
+      <h1>Disassembly and Frames</h1>
+
+      <p>
+        <span lang="ja">解体と窓</span><br />
+        2026 | Site of a former farm shed, Fujisaki, Aomori, Japan
+      </p>
+
+      <p>
+        As the population declines and buildings lose the people who use them,
+        what form might they take on the land where they stand? My grandparents’
+        property in Fujisaki, Aomori, has been the starting point for my work on
+        what I call “the landscape that follows us.” I took apart the farm shed
+        that stood there by hand and reassembled its timber and sheet metal into
+        <em>Texture Displaced</em>, a 26-sided sculpture.
+      </p>
+
+      <p>
+        In my previous solo exhibition, <em>Disassembly and Memory</em>, I
+        shared stories about the shed and introduced the people who had been
+        part of its life. For <em>Disassembly and Frames</em>, I brought the
+        sculpture back to the spot where the shed had stood and chose to leave
+        that history untold. What visitors encountered there was weathered
+        timber and rusted sheet metal assembled into a single geometric form.
+      </p>
+
+      <p>
+        One reference for the sculpture’s form was the menhir, a prehistoric
+        standing stone. Even if we know little about who raised a stone or why,
+        its shape and the way it stands on the land can give us a sense that
+        people were once there. When everyone who remembers the shed is gone and
+        the family stories are no longer passed down, how much of that presence
+        can the form itself convey? I wanted to explore this question through
+        the strangeness of finding the sculpture simply standing where the shed
+        once stood, much as one might come upon a ruin.
+      </p>
+
+      <p>
+        Inside the sculpture, white surfaces catch the light. Gaps about
+        10 millimetres wide separate the panels. From within, I could look
+        through them onto my grandparents’ property. Daylight entered through
+        those same gaps. Each edge of the polyhedron became both a window
+        framing a narrow view of the surroundings and an opening admitting
+        light. The word <em>Frames</em> in the title refers to this structure.
+      </p>
+
+      <p>
+        Toshiki Okamoto created the light installation inside the sculpture.
+        He began with photographs taken as I dismantled the shed. When I
+        removed one sheet of metal from the roof, a thin line of light appeared
+        beneath the part still in place. Working from the photographs, Okamoto
+        traced how the shape and direction of the light changed as the roof
+        came apart. He reconstructed those changes as light moving slowly
+        across the white interior walls. By day, the projected light overlapped
+        with daylight falling on the same site in the present. After sunset,
+        light from inside escaped through the gaps between the panels, tracing
+        the outline of the sculpture in the dark.
+      </p>
+
+      <p>
+        The interior was open for just two days. I invited people in to stand
+        once more among the materials that had formed the roof and walls, and
+        to look out at the landscape from the spot where the shed had stood.
+        At the end, I closed the entrance. For me, opening the sculpture,
+        welcoming people inside and closing it again was a ritual of farewell
+        to the space the shed had made on this land.
+      </p>
+
+      <p><strong>Members / Credits</strong></p>
+
+      <p>
+        Go Izumita | Concept and sculpture<br />
+        Toshiki Okamoto | Light installation<br />
+        Shunsuke Kudo | Graphic design<br />
+        Asuka Yazawa | Photography of the work and installation
+      </p>
+
+      <p>
+        Support | Agency for Cultural Affairs, Government of Japan,
+        FY2026 Media Arts Creator Development Support Program
+        (Presentation Support)
+      </p>
+
+      <p>Photo by Asuka Yazawa</p>
+
+      {
+        photoNumbers.map((number) => (
+          <img
+            src={`/images/fujisaki-${number}.${photoExtension}`}
+            alt={`Disassembly and Frames, Fujisaki — photograph ${number} of 69`}
+            loading={number === 1 ? "eager" : "lazy"}
+            decoding="async"
+          />
+        ))
+      }
+
+      <NextProject />
+    </main>
+
+    <Footer />
+  </body>
+</html>
