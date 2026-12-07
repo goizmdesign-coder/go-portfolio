@@ -8,8 +8,11 @@ const title = "解体と窓 — 泉田剛 / Go Izumita";
 const description =
   "青森県藤崎町の農機具小屋を解体し、その部材で制作した彫刻《Texture Displaced》を小屋の跡地に戻した。岡本斗志貴による光のインスタレーションとともに、建物を使う人がいなくなった先の「人のあとに続く風景」を考える。";
 
-const photoExtension = "jpg";
-const photoNumbers = Array.from({ length: 69 }, (_, index) => index + 1);
+// 冒頭に置きたい写真の番号（1〜69）
+const openingPhoto = 1;
+
+const galleryPhotos = Array.from({ length: 69 }, (_, index) => index + 1)
+  .filter((number) => number !== openingPhoto);
 ---
 
 <html lang="ja">
@@ -43,6 +46,13 @@ const photoNumbers = Array.from({ length: 69 }, (_, index) => index + 1);
         2026｜青森県藤崎町・旧農機具小屋跡地
       </p>
 
+      <img
+        src={`/images/fujisaki-${openingPhoto}.jpg`}
+        alt="青森県藤崎町での「解体と窓」の展示風景"
+        loading="eager"
+        fetchpriority="high"
+      />
+
       <p>
         人口減少が進み、建物を使う人がいなくなったあと、その建物はどのような形で土地に残り得るのか。私は「人のあとに続く風景」という主題を、青森県藤崎町にある祖父母の家の敷地から考えてきた。そこに建っていた農機具小屋を自分の手で解体し、木材や鉄板を組み直して制作したのが、26面体の彫刻《Texture Displaced》である。
       </p>
@@ -52,7 +62,7 @@ const photoNumbers = Array.from({ length: 69 }, (_, index) => index + 1);
       </p>
 
       <p>
-        造形のモチーフのひとつに、先史時代の立石であるメンヒルがある。誰が何のためにそこに立てたのかを知らなくても、その形や置かれ方から、かつてこの土地に人がいたことを感じ取ることができる。小屋を知る人がいなくなり、家族のエピソードが伝わらなくなったとき、造形そのものがどこまでその存在を示せるのか。小屋のあった場所に彫刻がただ立っている、その遺跡のような不思議な見え方を通して、この問いを扱った。
+        造形のモチーフのひとつに、先史時代の立石であるメンヒルがある。誰が何のためにそこに立てたのかを知らなくても、その形や置かれ方から、かつてこの土地に人がいたことを感じ取ることができる。小屋を知る人がいなくなり、家族のエピソードが伝わらなくなったとき、造形そのものがどこまでその存在を示せるのか。小屋のあった場所に彫刻がただ立っている、その遺跡のような不思議さを通して、この問いを扱った。
       </p>
 
       <p>
@@ -83,11 +93,11 @@ const photoNumbers = Array.from({ length: 69 }, (_, index) => index + 1);
       <p lang="en">Photo by Asuka Yazawa</p>
 
       {
-        photoNumbers.map((number) => (
+        galleryPhotos.map((number) => (
           <img
-            src={`/images/fujisaki-${number}.${photoExtension}`}
+            src={`/images/fujisaki-${number}.jpg`}
             alt={`「解体と窓」作品・展示風景 ${number}`}
-            loading={number === 1 ? "eager" : "lazy"}
+            loading="lazy"
             decoding="async"
           />
         ))

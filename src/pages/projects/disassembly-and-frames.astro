@@ -42,6 +42,8 @@ const photoNumbers = Array.from({ length: 69 }, (_, index) => index + 1);
         2026 | Site of a former farm shed, Fujisaki, Aomori, Japan
       </p>
 
+      <img src={`/images/fujisaki-1.${photoExtension}`} alt="Disassembly and Frames, Fujisaki" fetchpriority="high" />
+
       <p>
         As the population declines and buildings lose the people who use them,
         what form might they take on the land where they stand? My grandparents’
@@ -120,11 +122,11 @@ const photoNumbers = Array.from({ length: 69 }, (_, index) => index + 1);
       <p>Photo by Asuka Yazawa</p>
 
       {
-        photoNumbers.map((number) => (
+        photoNumbers.filter((number) => number !== 1).map((number) => (
           <img
             src={`/images/fujisaki-${number}.${photoExtension}`}
             alt={`Disassembly and Frames, Fujisaki — photograph ${number} of 69`}
-            loading={number === 1 ? "eager" : "lazy"}
+            loading="lazy"
             decoding="async"
           />
         ))

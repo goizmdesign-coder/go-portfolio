@@ -62,6 +62,11 @@ import NextProject from "../../../components/NextProject.astro";
         Technofossil Archive
       </h1>
 
+      <p><em lang="en">Technofossil Archive</em><br />
+        2026｜日本橋三井ホール、東京</p>
+
+      <img src="/images/TFA-1.jpg" alt="Technofossil Archive" fetchpriority="high" />
+
       <p>
         Technofossil Archiveは、現代社会で役目を終えた人工物や建築廃材を、未来に発掘される「テクノフォッシル（産業化石）」として捉え直すリサーチ・デザインプロジェクト。
       </p>
@@ -108,11 +113,11 @@ import NextProject from "../../../components/NextProject.astro";
 
       
       {
-        Array.from({ length: 58 }, (_, i) => i + 1).map((num) => (
+        Array.from({ length: 58 }, (_, i) => i + 1).filter((num) => num !== 1).map((num) => (
           <img
             src={`/images/TFA-${num}.jpg`}
             alt={`Technofossil Archive — Photo ${num}`}
-            loading={num === 1 ? "eager" : "lazy"}
+            loading="lazy"
             decoding="async"
           />
         ))

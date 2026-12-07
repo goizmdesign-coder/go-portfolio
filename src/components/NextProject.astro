@@ -1,34 +1,151 @@
-
 ---
-const projects = [
-  "technofossilarchive",
-  "encounters",
-  "disassembly",
-  "architecture-complexity-mapping",
-  "revolve",
-  "africaya-renovation"
-];
+type LocalizedText = {
+  ja: string;
+  en: string;
+};
 
-// 現在のページを取得
-const pathname = Astro.url.pathname.replace(/\/$/, "");
-const currentSlug = pathname.split("/").pop();
+type RelatedProject = {
+  slug: string;
+  description: LocalizedText;
+};
 
-// 日本語版・英語版を判別
-const isJapanese = pathname.startsWith("/jp/");
-const basePath = isJapanese
-  ? "/jp/projects"
-  : "/projects";
+const titles: Record<string, LocalizedText> = {
+  "disassembly-and-frames": {
+    ja: "解体と窓",
+    en: "Disassembly and Frames",
+  },
+  disassembly: {
+    ja: "解体と記憶 — 人のあとに続く風景",
+    en: "Disassembly and Memory — Landscapes After Human Presence",
+  },
+  encounters: {
+    ja: "ENCOUNTERS 2026",
+    en: "ENCOUNTERS 2026",
+  },
+  technofossilarchive: {
+    ja: "Technofossil Archive",
+    en: "Technofossil Archive",
+  },
+  "architecture-complexity-mapping": {
+    ja: "Architecture Complexity Mapping Patterns of Architecture",
+    en: "Architecture Complexity Mapping Patterns of Architecture",
+  },
+  revolve: {
+    ja: "R/EVOLVE",
+    en: "R/EVOLVE",
+  },
+  "africaya-renovation": {
+    ja: "アフリカ屋のリノベーション",
+    en: "Africaya Renovation",
+  },
+};
 
-// 現在の作品の位置を取得
-const currentIndex = projects.indexOf(currentSlug);
+const relatedProjects: Record<string, RelatedProject> = {
+  "disassembly-and-frames": {
+    slug: "disassembly",
+    description: {
+      ja: "「解体と窓」で小屋の跡地に戻した彫刻《Texture Displaced》を初めて発表した個展。小屋にまつわる家族の記憶を、彫刻とともに紹介した。",
+      en: "The first exhibition of Texture Displaced, before the sculpture returned to the site of the shed. Family stories accompanied the sculpture, recalling the people who had used the building.",
+    },
+  },
 
-// 次の作品を取得（最後なら最初に戻る）
-const nextIndex = (currentIndex + 1) % projects.length;
-const nextProject = projects[nextIndex];
+  disassembly: {
+    slug: "disassembly-and-frames",
+    description: {
+      ja: "青森県立美術館で発表した彫刻を、藤崎町の小屋の跡地へ。パネルの隙間から、かつて小屋が建っていた場所の風景をもう一度眺める。",
+      en: "After its exhibition at the Aomori Museum of Art, the sculpture returned to the site of the shed in Fujisaki. Through gaps between its panels, visitors could look out from where the shed once stood.",
+    },
+  },
 
-const nextHref = `${basePath}/${nextProject}`;
+  encounters: {
+    slug: "disassembly-and-frames",
+    description: {
+      ja: "TODA HALLで展示した《Texture Displaced》を、小屋が建っていた敷地に戻した。藤崎の自然光と、解体時の記録から再構成した光が、彫刻の内側で重なる。",
+      en: "The sculpture shown at TODA HALL returned to the site of the shed in Fujisaki. Inside, daylight met projected lines of light drawn from photographs of the dismantling.",
+    },
+  },
+
+  technofossilarchive: {
+    slug: "disassembly",
+    description: {
+      ja: "「Technofossil Archive」の背景にある、建築の解体と再構成の実践。藤崎町の農機具小屋から取り外した木材や鉄板を、ひとつの彫刻に組み直した。",
+      en: "The work with reclaimed building materials that informed Technofossil Archive began with a farm shed in Fujisaki. Its timber and sheet metal were taken apart and reassembled into a sculpture.",
+    },
+  },
+
+  "architecture-complexity-mapping": {
+    slug: "africaya-renovation",
+    description: {
+      ja: "建築の構成を読み解く研究に続いて、既存の店舗空間をどう使い直すかを考えた改修提案も紹介する。",
+      en: "From reading how buildings are put together to considering how an existing space could be used differently. This renovation proposal takes a shop as its starting point.",
+    },
+  },
+
+  revolve: {
+    slug: "technofossilarchive",
+    description: {
+      ja: "「R/EVOLVE」では舞台の設計と施工を担当した。「Technofossil Archive」では、立体作品をどこに、どう置いて見せるかを、展示空間と什器の両方から考えた。",
+      en: "R/EVOLVE involved designing and building a stage. For Technofossil Archive, the spatial work extended to the display fixtures and the placement of sculptural objects throughout the exhibition.",
+    },
+  },
+
+  "africaya-renovation": {
+    slug: "architecture-complexity-mapping",
+    description: {
+      ja: "既存の空間を改修する提案から、建築を成り立たせるパターンを読み解く研究へ。図と模型を通して、建築の構成をたどる。",
+      en: "From a proposal for an existing space to a study of the patterns that make up architecture. Drawings and models trace how buildings are organised.",
+    },
+  },
+};
+
+const path = Astro.url.pathname.replace(/\/+$/, "");
+const isJP = path.startsWith("/jp/");
+const language = isJP ? "ja" : "en";
+const projectsHref = isJP ? "/jp/projects" : "/projects";
+const currentSlug = path.split("/").pop() ?? "";
+const related = relatedProjects[currentSlug];
 ---
 
-<a href={nextHref} class="next-project">
-  Next Project
-</a>
+{
+  related ? (
+    <aside class="related-project" aria-label={isJP ? "関連作品" : "Related project"}>
+      <h2>{isJP ? "関連作品" : "Related project"}</h2>
+
+      <a href={`${projectsHref}/${related.slug}`}>
+        {titles[related.slug][language]} <span aria-hidden="true">→</span>
+      </a>
+
+      <p>{related.description[language]}</p>
+    </aside>
+  ) : (
+    <a class="next-project" href={projectsHref}>
+      {isJP ? "作品一覧へ" : "All projects"} <span aria-hidden="true">→</span>
+    </a>
+  )
+}
+
+<style>
+  .related-project {
+    margin: 64px 0 96px;
+    padding-top: 18px;
+    border-top: 1px solid #ddd;
+  }
+
+  .related-project h2 {
+    margin: 0 0 10px;
+    font-size: 12px;
+    font-weight: 400;
+  }
+
+  .related-project a {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  .related-project p {
+    max-width: 40em;
+    margin: 8px 0 0;
+    line-height: 1.7;
+  }
+</style>
