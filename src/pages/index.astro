@@ -17,46 +17,47 @@ const works = [
   {
     title: "Technofossil Archive",
     href: "/projects/technofossilarchive",
-    cover: "TFA.gif",
+    cover: "TFA-10.jpg",
     photos: /^TFA-\d+\.jpe?g$/i,
   },
   {
     title: "ENCOUNTERS 2026",
     href: "/projects/encounters",
-    cover: "work-02.gif",
+    cover: "toda-12.jpg",
     photos: /^toda-\d+\.jpe?g$/i,
   },
   {
     title: "Disassembly and Memory",
     href: "/projects/disassembly",
-    cover: "work-01.gif",
+    cover: "Aomori-main.jpg",
     photos: /^Aomori-(?:\d+|main)\.jpe?g$/i,
   },
   {
     title: "Architecture Complexity Mapping",
     subtitle: "Patterns of Architecture",
     href: "/projects/architecture-complexity-mapping",
-    cover: "work-03.gif",
+    cover: "ACMPA-3.JPG",
     photos: /^ACMPA-\d+\.jpe?g$/i,
   },
   {
     title: "R/EVOLVE",
     href: "/projects/revolve",
-    cover: "work-04.gif",
+    cover: "revolve-1.jpg",
     photos: /^revolve-\d+\.jpe?g$/i,
   },
   {
     title: "Africaya Renovation",
     href: "/projects/africaya-renovation",
-    cover: "africaya.gif",
+    cover: "africa-4.png",
     photos: /^africa-\d+\.(?:jpe?g|png)$/i,
   },
 ];
 
 const cards = works.map((work) => ({
   ...work,
-  hoverPhotos: imageFiles
-    .filter((file) => work.photos.test(file) && file !== work.cover)
+  frames: imageFiles
+    .filter((file) => work.photos.test(file))
+    .sort((a, b) => a.localeCompare(b, "en", { numeric: true }))
     .map((file) => `/images/${file}`),
 }));
 ---
@@ -65,14 +66,12 @@ const cards = works.map((work) => ({
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
     <title>Go Izumita / 泉田剛 — Artist &amp; Architectural Designer</title>
 
     <meta
       name="description"
       content="Portfolio of Go Izumita, a Japanese artist and architectural designer working across sculpture, installation, architecture, spatial design, and architectural visualization."
     />
-
     <meta property="og:title" content="Go Izumita / 泉田剛" />
     <meta property="og:description" content="Artist and Architectural Designer" />
     <meta property="og:image" content="https://goizumita.com/images/og.jpg" />
@@ -92,16 +91,19 @@ const cards = works.map((work) => ({
           <a
             href={work.href}
             class="work-item"
-            data-photos={JSON.stringify(work.hoverPhotos)}
+            data-frames={JSON.stringify(work.frames)}
           >
             <div class="work-media">
-              <img
-                class="base-image"
-                src={`/images/${work.cover}`}
-                alt=""
-              />
+              <img class="poster" src={`/images/${work.cover}`} alt="" />
 
-              <div class="photo-layer" aria-hidden="true"></div>
+              <canvas
+                class="pixel-frame"
+                width="96"
+                height="144"
+                aria-hidden="true"
+              ></canvas>
+
+              <div class="hover-layer" aria-hidden="true"></div>
 
               <div class="work-title">
                 {work.title}
@@ -121,48 +123,9 @@ const cards = works.map((work) => ({
     <Footer />
 
     <script>
-      for (const card of document.querySelectorAll<HTMLElement>(".work-item[data-photos]")) {
-        const photos: string[] = JSON.parse(card.dataset.photos ?? "[]");
-        const layer = card.querySelector<HTMLElement>(".photo-layer");
+  import "../scripts/project-motion";
+</script>
 
-        if (!layer || photos.length === 0) continue;
-
-        let lastShown = "";
-        let hoverId = 0;
-
-        card.addEventListener("pointerenter", async (event) => {
-          if (event.pointerType === "touch") return;
-
-          const currentHover = ++hoverId;
-          const choices = photos.length > 1
-            ? photos.filter((photo) => photo !== lastShown)
-            : photos;
-          const selected = choices[Math.floor(Math.random() * choices.length)];
-
-          const image = new Image();
-          image.alt = "";
-          image.src = selected;
-
-          try {
-            await image.decode();
-          } catch {
-            return;
-          }
-
-          // 読み込み中にカーソルが外れた場合は、写真を表示しない
-          if (currentHover !== hoverId) return;
-
-          layer.replaceChildren(image);
-          card.classList.add("show-photo");
-          lastShown = selected;
-        });
-
-        card.addEventListener("pointerleave", () => {
-          hoverId++;
-          card.classList.remove("show-photo");
-        });
-      }
-    </script>
   </body>
 </html>
 
@@ -178,16 +141,16 @@ const cards = works.map((work) => ({
     position: relative;
     isolation: isolate;
     width: 100%;
-    height: auto;
     aspect-ratio: 2 / 3;
     margin: 0;
     padding: 0;
     overflow: hidden;
   }
 
-  .work-media > .base-image,
-  .work-media > .photo-layer,
-  .photo-layer > :global(img) {
+  .work-media > .poster,
+  .work-media > .pixel-frame,
+  .work-media > .hover-layer,
+  .hover-layer > :global(img) {
     position: absolute;
     inset: 0;
     display: block;
@@ -199,29 +162,40 @@ const cards = works.map((work) => ({
     padding: 0;
   }
 
-  .work-media > .base-image,
-  .photo-layer > :global(img) {
+  .work-media > .poster,
+  .hover-layer > :global(img) {
     object-fit: cover;
     object-position: center;
   }
 
-  .work-media > .photo-layer {
+  .work-media > .pixel-frame {
     z-index: 1;
+    opacity: 0;
+    image-rendering: pixelated;
+    pointer-events: none;
+  }
+
+  .work-media > .pixel-frame.ready {
+    opacity: 1;
+  }
+
+  .work-media > .hover-layer {
+    z-index: 2;
     opacity: 0;
     pointer-events: none;
     transition: opacity 400ms ease-in-out;
   }
 
-  .work-item.show-photo .photo-layer {
+  .work-item.show-photo .hover-layer {
     opacity: 1;
   }
 
   .work-media > .work-title {
-    z-index: 2;
+    z-index: 3;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .work-media > .photo-layer {
+    .work-media > .hover-layer {
       transition: none;
     }
   }

@@ -17,46 +17,47 @@ const works = [
   {
     title: "Technofossil Archive",
     href: "/jp/projects/technofossilarchive",
-    cover: "TFA.gif",
+    cover: "TFA-10.jpg",
     photos: /^TFA-\d+\.jpe?g$/i,
   },
   {
     title: "ENCOUNTERS 2026",
     href: "/jp/projects/encounters",
-    cover: "work-02.gif",
+    cover: "toda-12.jpg",
     photos: /^toda-\d+\.jpe?g$/i,
   },
   {
     title: "解体と記憶",
     href: "/jp/projects/disassembly",
-    cover: "work-01.gif",
+    cover: "Aomori-main.jpg",
     photos: /^Aomori-(?:\d+|main)\.jpe?g$/i,
   },
   {
     title: "Architecture Complexity Mapping",
     subtitle: "Patterns of Architecture",
     href: "/jp/projects/architecture-complexity-mapping",
-    cover: "work-03.gif",
+    cover: "ACMPA-3.JPG",
     photos: /^ACMPA-\d+\.jpe?g$/i,
   },
   {
     title: "R/EVOLVE",
     href: "/jp/projects/revolve",
-    cover: "work-04.gif",
+    cover: "revolve-1.jpg",
     photos: /^revolve-\d+\.jpe?g$/i,
   },
   {
     title: "アフリカ屋のリノベーション",
     href: "/jp/projects/africaya-renovation",
-    cover: "africaya.gif",
+    cover: "africa-4.png",
     photos: /^africa-\d+\.(?:jpe?g|png)$/i,
   },
 ];
 
 const cards = works.map((work) => ({
   ...work,
-  hoverPhotos: imageFiles
-    .filter((file) => work.photos.test(file) && file !== work.cover)
+  frames: imageFiles
+    .filter((file) => work.photos.test(file))
+    .sort((a, b) => a.localeCompare(b, "en", { numeric: true }))
     .map((file) => `/images/${file}`),
 }));
 ---
@@ -65,14 +66,12 @@ const cards = works.map((work) => ({
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
     <title>泉田剛 / Go Izumita — ポートフォリオ</title>
 
     <meta
       name="description"
       content="泉田剛のポートフォリオ。彫刻、インスタレーション、建築、空間デザイン、建築CGなどの作品を紹介。"
     />
-
     <meta property="og:title" content="泉田剛 / Go Izumita" />
     <meta
       property="og:description"
@@ -96,16 +95,19 @@ const cards = works.map((work) => ({
           <a
             href={work.href}
             class="work-item"
-            data-photos={JSON.stringify(work.hoverPhotos)}
+            data-frames={JSON.stringify(work.frames)}
           >
             <div class="work-media">
-              <img
-                class="base-image"
-                src={`/images/${work.cover}`}
-                alt=""
-              />
+              <img class="poster" src={`/images/${work.cover}`} alt="" />
 
-              <div class="photo-layer" aria-hidden="true"></div>
+              <canvas
+                class="pixel-frame"
+                width="96"
+                height="144"
+                aria-hidden="true"
+              ></canvas>
+
+              <div class="hover-layer" aria-hidden="true"></div>
 
               <div class="work-title">
                 {work.title}
@@ -125,52 +127,8 @@ const cards = works.map((work) => ({
     <Footer />
 
     <script>
-      const cards = document.querySelectorAll<HTMLElement>(
-        ".home-grid .work-item[data-photos]"
-      );
-
-      for (const card of cards) {
-        const photos: string[] = JSON.parse(card.dataset.photos ?? "[]");
-        const layer = card.querySelector<HTMLElement>(".photo-layer");
-
-        if (!layer || photos.length === 0) continue;
-
-        let lastShown = "";
-        let hoverId = 0;
-
-        card.addEventListener("pointerenter", async (event) => {
-          if (event.pointerType === "touch") return;
-
-          const currentHover = ++hoverId;
-          const choices = photos.length > 1
-            ? photos.filter((photo) => photo !== lastShown)
-            : photos;
-          const selected = choices[Math.floor(Math.random() * choices.length)];
-
-          const image = new Image();
-          image.alt = "";
-          image.src = selected;
-
-          try {
-            await image.decode();
-          } catch {
-            return;
-          }
-
-          // 読み込み中にカーソルが外れたら、元の画像を表示し続ける
-          if (currentHover !== hoverId) return;
-
-          layer.replaceChildren(image);
-          card.classList.add("show-photo");
-          lastShown = selected;
-        });
-
-        card.addEventListener("pointerleave", () => {
-          hoverId++;
-          card.classList.remove("show-photo");
-        });
-      }
-    </script>
+  import "../../scripts/project-motion";
+</script>
   </body>
 </html>
 
@@ -186,16 +144,16 @@ const cards = works.map((work) => ({
     position: relative;
     isolation: isolate;
     width: 100%;
-    height: auto;
     aspect-ratio: 2 / 3;
     margin: 0;
     padding: 0;
     overflow: hidden;
   }
 
-  .work-media > .base-image,
-  .work-media > .photo-layer,
-  .photo-layer > :global(img) {
+  .work-media > .poster,
+  .work-media > .pixel-frame,
+  .work-media > .hover-layer,
+  .hover-layer > :global(img) {
     position: absolute;
     inset: 0;
     display: block;
@@ -207,29 +165,40 @@ const cards = works.map((work) => ({
     padding: 0;
   }
 
-  .work-media > .base-image,
-  .photo-layer > :global(img) {
+  .work-media > .poster,
+  .hover-layer > :global(img) {
     object-fit: cover;
     object-position: center;
   }
 
-  .work-media > .photo-layer {
+  .work-media > .pixel-frame {
     z-index: 1;
+    opacity: 0;
+    image-rendering: pixelated;
+    pointer-events: none;
+  }
+
+  .work-media > .pixel-frame.ready {
+    opacity: 1;
+  }
+
+  .work-media > .hover-layer {
+    z-index: 2;
     opacity: 0;
     pointer-events: none;
     transition: opacity 400ms ease-in-out;
   }
 
-  .work-item.show-photo .photo-layer {
+  .work-item.show-photo .hover-layer {
     opacity: 1;
   }
 
   .work-media > .work-title {
-    z-index: 2;
+    z-index: 3;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .work-media > .photo-layer {
+    .work-media > .hover-layer {
       transition: none;
     }
   }
