@@ -11,25 +11,25 @@ const works = [
   {
     title: "Disassembly and Frames",
     href: "/projects/disassembly-and-frames",
-    cover: "fujisaki-4.jpg",
+    cover: "fujisaki-1.jpg",
     photos: /^fujisaki-\d+\.jpe?g$/i,
   },
   {
     title: "Technofossil Archive",
     href: "/projects/technofossilarchive",
-    cover: "TFA-10.jpg",
+    cover: "TFA-49.jpg",
     photos: /^TFA-\d+\.jpe?g$/i,
   },
   {
     title: "ENCOUNTERS 2026",
     href: "/projects/encounters",
-    cover: "toda-12.jpg",
+    cover: "toda-1.jpg",
     photos: /^toda-\d+\.jpe?g$/i,
   },
   {
     title: "Disassembly and Memory",
     href: "/projects/disassembly",
-    cover: "Aomori-main.jpg",
+    cover: "Aomori-1.jpg",
     photos: /^Aomori-(?:\d+|main)\.jpe?g$/i,
   },
   {
@@ -66,12 +66,13 @@ const cards = works.map((work) => ({
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Go Izumita / 泉田剛 — Artist &amp; Architectural Designer</title>
 
+    <title>Go Izumita / 泉田剛 — Artist &amp; Architectural Designer</title>
     <meta
       name="description"
       content="Portfolio of Go Izumita, a Japanese artist and architectural designer working across sculpture, installation, architecture, spatial design, and architectural visualization."
     />
+
     <meta property="og:title" content="Go Izumita / 泉田剛" />
     <meta property="og:description" content="Artist and Architectural Designer" />
     <meta property="og:image" content="https://goizumita.com/images/og.jpg" />
@@ -95,14 +96,7 @@ const cards = works.map((work) => ({
           >
             <div class="work-media">
               <img class="poster" src={`/images/${work.cover}`} alt="" />
-
-              <canvas
-                class="pixel-frame"
-                width="96"
-                height="144"
-                aria-hidden="true"
-              ></canvas>
-
+              <canvas class="pixel-frame" aria-hidden="true"></canvas>
               <div class="hover-layer" aria-hidden="true"></div>
 
               <div class="work-title">
@@ -123,16 +117,39 @@ const cards = works.map((work) => ({
     <Footer />
 
     <script>
-  import "../scripts/project-motion";
-</script>
-
+      import "../scripts/project-motion";
+    </script>
   </body>
 </html>
 
 <style>
+  .home-grid {
+    --card-width: 394px;
+    --card-gap: 12px;
+
+    display: grid;
+    grid-template-columns: repeat(auto-fill, min(100%, var(--card-width)));
+    justify-content: center;
+    align-items: start;
+    gap: var(--card-gap);
+
+    box-sizing: border-box;
+    width: 100%;
+    max-width: calc(3 * var(--card-width) + 2 * var(--card-gap) + 32px);
+    margin-inline: auto;
+    padding-inline: 16px;
+  }
+
+  @media (max-width: 767px) {
+    .home-grid {
+      grid-template-columns: min(100%, var(--card-width));
+    }
+  }
+
   .home-grid > .work-item {
     display: block;
-    align-self: start;
+    width: 100%;
+    min-width: 0;
     height: auto;
     padding: 0;
   }
@@ -171,7 +188,7 @@ const cards = works.map((work) => ({
   .work-media > .pixel-frame {
     z-index: 1;
     opacity: 0;
-    image-rendering: pixelated;
+    image-rendering: auto;
     pointer-events: none;
   }
 
