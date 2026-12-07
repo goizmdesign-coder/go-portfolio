@@ -10,24 +10,28 @@ const imageFiles = readdirSync(resolve("public/images"));
 const works = [
   {
     title: "解体と窓",
+    year: 2026,
     href: "/jp/projects/disassembly-and-frames",
     cover: "fujisaki-1.jpg",
     photos: /^fujisaki-\d+\.jpe?g$/i,
   },
   {
     title: "Technofossil Archive",
+    year: 2026,
     href: "/jp/projects/technofossilarchive",
     cover: "TFA-49.jpg",
     photos: /^TFA-\d+\.jpe?g$/i,
   },
   {
     title: "ENCOUNTERS 2026",
+    year: 2026,
     href: "/jp/projects/encounters",
     cover: "toda-1.jpg",
     photos: /^toda-(?!4\.)\d+\.jpe?g$/i,
   },
   {
     title: "解体と記憶",
+    year: 2025,
     href: "/jp/projects/disassembly",
     cover: "Aomori-1.jpg",
     photos: /^Aomori-(?:\d+|main)\.jpe?g$/i,
@@ -35,18 +39,21 @@ const works = [
   {
     title: "Architecture Complexity Mapping",
     subtitle: "Patterns of Architecture",
+    year: 2024,
     href: "/jp/projects/architecture-complexity-mapping",
     cover: "ACMPA-3.JPG",
     photos: /^ACMPA-\d+\.jpe?g$/i,
   },
   {
     title: "R/EVOLVE",
+    year: 2023,
     href: "/jp/projects/revolve",
     cover: "revolve-1.jpg",
     photos: /^revolve-\d+\.jpe?g$/i,
   },
   {
     title: "アフリカ屋のリノベーション",
+    year: 2022,
     href: "/jp/projects/africaya-renovation",
     cover: "africa-4.png",
     photos: /^africa-\d+\.(?:jpe?g|png)$/i,
@@ -112,6 +119,13 @@ const cards = works.map((work) => ({
                 )}
               </div>
             </div>
+
+            <div class="mobile-work-caption">
+              <span>{[work.title, work.subtitle].filter(Boolean).join(" ")}</span>
+              {!work.title.endsWith(` ${work.year}`) && (
+                <span class="mobile-work-year">{work.year}</span>
+              )}
+            </div>
           </a>
         ))
       }
@@ -142,14 +156,6 @@ const cards = works.map((work) => ({
     margin-inline: auto;
     padding-inline: 16px;
   }
-
-  @media (max-width: 767px) {
-  .home-grid {
-    grid-template-columns: minmax(0, 1fr);
-    max-width: 800px;
-    padding-inline: 0;
-  }
-}
 
   .home-grid > .work-item {
     display: block;
@@ -202,6 +208,44 @@ const cards = works.map((work) => ({
 
   .work-media > .work-title {
     z-index: 2;
+  }
+
+  .mobile-work-caption {
+    display: none;
+  }
+
+  @media (max-width: 767px) {
+    .home-grid {
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 800px;
+      padding-inline: 0;
+      row-gap: 18px;
+    }
+
+    .home-grid > .work-item {
+      text-decoration: none;
+    }
+
+    .work-media > .work-title {
+      display: none;
+    }
+
+    .mobile-work-caption {
+      display: block;
+      padding-top: 6px;
+      color: #111;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+
+    .mobile-work-year {
+      display: inline-block;
+      margin-inline-start: 0.65em;
+      font: inherit;
+      color: inherit;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

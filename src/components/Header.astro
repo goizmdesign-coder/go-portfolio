@@ -88,23 +88,56 @@ const projectsHref = isJP ? "/jp/projects" : "/projects";
   }
 
   @media (max-width: 600px) {
-    .site-header .header-nav {
+    .site-header {
       display: grid;
-      grid-template-columns: repeat(4, max-content);
-      grid-template-areas:
-        "projects about jp en"
-        "texts    texts texts texts"
-        "store    store store store";
-      column-gap: clamp(4px, 2vw, 10px);
-      row-gap: 8px;
-      justify-items: end;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      padding-block: 6px 10px;
+      background: transparent;
     }
 
-    .nav-projects { grid-area: projects; }
-    .nav-about    { grid-area: about; }
-    .nav-texts    { grid-area: texts; }
-    .nav-store    { grid-area: store; }
-    .nav-jp       { grid-area: jp; }
-    .nav-en       { grid-area: en; }
+    .site-header .site-name {
+      grid-area: 1 / 1;
+      z-index: 1;
+      justify-self: start;
+      align-self: start;
+      display: inline-flex;
+      align-items: center;
+      min-height: 26px;
+      font-size: 16px !important;
+      line-height: 1.2;
+    }
+
+    .site-header .header-nav {
+      grid-area: 1 / 1 / 2 / -1;
+      display: grid;
+      grid-template-columns: max-content max-content 1fr auto auto;
+      grid-template-areas:
+        ".        .     .     jp    en"
+        "projects about texts store store";
+      align-items: center;
+      column-gap: clamp(10px, 3.5vw, 18px);
+      row-gap: 6px;
+    }
+
+    .site-header .header-nav a {
+      display: inline-flex;
+      align-items: center;
+      justify-self: start;
+      min-height: 26px;
+      font-size: 13px !important;
+      line-height: 1.2;
+    }
+
+    .header-nav .nav-projects { grid-area: projects; }
+    .header-nav .nav-about    { grid-area: about; }
+    .header-nav .nav-texts    { grid-area: texts; }
+    .header-nav .nav-jp       { grid-area: jp; }
+    .header-nav .nav-en       { grid-area: en; }
+
+    .site-header .header-nav .nav-store {
+      grid-area: store;
+      justify-self: end;
+    }
   }
 </style>
