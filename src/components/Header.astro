@@ -26,7 +26,10 @@ const projectsHref = isJP ? "/jp/projects" : "/projects";
     GO IZUMITA
   </a>
 
-  <nav class="header-nav" aria-label={isJP ? "メインナビゲーション" : "Main navigation"}>
+  <nav
+    class="header-nav"
+    aria-label={isJP ? "メインナビゲーション" : "Main navigation"}
+  >
     <a
       class:list={["nav-projects", { active: currentPath.includes("/projects") }]}
       href={projectsHref}
@@ -42,20 +45,20 @@ const projectsHref = isJP ? "/jp/projects" : "/projects";
     </a>
 
     <a
+      class:list={["nav-texts", { active: isSharedTextPage }]}
+      href="/text"
+      aria-current={isSharedTextPage ? "page" : undefined}
+    >
+      Texts &amp; Talks
+    </a>
+
+    <a
       class="nav-store"
       href="https://goizm.base.shop/"
       target="_blank"
       rel="noopener noreferrer"
     >
       Store
-    </a>
-
-    <a
-      class:list={["nav-texts", { active: isSharedTextPage }]}
-      href="/text"
-      aria-current={isSharedTextPage ? "page" : undefined}
-    >
-      Texts &amp; Talks
     </a>
 
     <a
@@ -90,8 +93,8 @@ const projectsHref = isJP ? "/jp/projects" : "/projects";
       grid-template-columns: repeat(4, max-content);
       grid-template-areas:
         "projects about jp en"
-        "store    store store store"
-        "texts    texts texts texts";
+        "texts    texts texts texts"
+        "store    store store store";
       column-gap: clamp(4px, 2vw, 10px);
       row-gap: 8px;
       justify-items: end;
@@ -99,9 +102,9 @@ const projectsHref = isJP ? "/jp/projects" : "/projects";
 
     .nav-projects { grid-area: projects; }
     .nav-about    { grid-area: about; }
+    .nav-texts    { grid-area: texts; }
+    .nav-store    { grid-area: store; }
     .nav-jp       { grid-area: jp; }
     .nav-en       { grid-area: en; }
-    .nav-store    { grid-area: store; }
-    .nav-texts    { grid-area: texts; }
   }
 </style>
