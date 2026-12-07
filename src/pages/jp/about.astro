@@ -1,81 +1,41 @@
-
 ---
 import "../../styles/global.css";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 ---
 
-
 <html lang="ja">
   <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0"
-    />
-
-    <title>
-      泉田剛 / Go Izumita — About
-    </title>
+    <title>泉田剛 / Go Izumita — About</title>
 
     <meta
       name="description"
       content="泉田剛（Go Izumita）のプロフィール。建築、アート、解体と記憶をテーマに活動する美術作家 / 建築デザイナー。"
     />
 
-    <meta
-      property="og:title"
-      content="泉田剛 / Go Izumita — About"
-    />
+    <meta property="og:title" content="泉田剛 / Go Izumita — About" />
+    <meta property="og:description" content="Artist / Architectural Designer" />
+    <meta property="og:image" content="https://goizumita.com/images/og.jpg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://goizumita.com/jp/about" />
 
-    <meta
-      property="og:description"
-      content="Artist / Architectural Designer"
-    />
-
-    <meta
-      property="og:image"
-      content="https://goizumita.com/images/og.jpg"
-    />
-
-    <meta
-      property="og:type"
-      content="website"
-    />
-
-    <meta
-      property="og:url"
-      content="https://goizumita.com/jp/about"
-    />
-
-    <link
-      rel="icon"
-      href="/favicon.ico"
-    />
-
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="48x48"
-      href="/favicon.png"
-    />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png" />
   </head>
 
   <body>
     <Header />
 
     <main class="about">
-
-     <h1>
-      泉田剛 /
-      <br />
-      GO IZUMITA
+      <h1>
+        泉田剛 /<br />
+        GO IZUMITA
       </h1>
 
-      <h2>
-        美術作家 / 建築デザイナー
-      </h2>
+      <h2>美術作家 / 建築デザイナー</h2>
 
       <p>
         青森県弘前市生まれ。東京と弘前を拠点に活動。使われなくなった建築や構造物の解体・再構成を通じて、彫刻やインスタレーションを制作している。既存の構造から素材を取り出し、異なる形態へと再配置することで、マテリアル・記憶・空間の関係性を探求している。
@@ -85,179 +45,117 @@ import Footer from "../../components/Footer.astro";
         また、建築CGやグラフィックデザインの知見を基盤に、展示・空間デザイン、エディトリアルデザインなどの領域でも活動している。
       </p>
 
-      <img
-      src="/images/portrait.png"
-      alt="GO IZUMITA portrait"
-      class="portrait"
-      />
+      <figure class="portrait-figure">
+        <img
+          src="/images/portrait.png"
+          alt="GO IZUMITA portrait"
+          class="portrait"
+        />
+        <figcaption class="portrait-credit" lang="en">
+          Photography: Hayate Yagi
+        </figcaption>
+      </figure>
 
-      <h1>
-        Fields of Practice
-      </h1>
+      <h1>Fields of Practice</h1>
 
-      <p>美術制作を軸に、建築、空間、視覚表現に関わるプロジェクトに取り組んでいます。企画段階のリサーチから、構想、設計、制作まで、プロジェクトの性質に応じて関わり方を組み立てます。</p>
+      <p>
+        美術制作を軸に、建築、空間、視覚表現に関わるプロジェクトに取り組んでいます。企画段階のリサーチから、構想、設計、制作まで、プロジェクトの性質に応じて関わり方を組み立てます。
+      </p>
 
-      <h2>
-        v Art & Installation
-      </h2>
+      <h2>v Art &amp; Installation</h2>
 
-      <p>彫刻、インスタレーション、既存の建築や素材を用いたアートプロジェクトの企画・制作。</p>
+      <p>
+        彫刻、インスタレーション、既存の建築や素材を用いたアートプロジェクトの企画・制作。
+      </p>
 
-      <h2>
-        v Spatial & Exhibition Design
-      </h2>
+      <h2>v Spatial &amp; Exhibition Design</h2>
 
       <p>展示構成、空間デザイン、インスタレーションの設計・制作。</p>
-      
-      <h2>
-        v Graphic & Editorial Design
-      </h2>
-     
-      <p>書籍、印刷物、ビジュアルデザイン、情報やコンセプトの視覚化。→
-      <a
-      href="https://drive.google.com/file/d/1nIEJ_uLTbOwpGqkc7UiUYV3JqI0WU-0x/view?usp=sharing"
-      target="_blank"
-      rel="noopener noreferrer"
-      >
-    PDF資料
-    </a>
-    
-    </p>
-      
-      <h2>
-        v Architectural Visualization
-      </h2>
-     
-      <p>建築CG、フォトリアルなビジュアライゼーション、建築・空間のコンセプト表現。→
-      <a
-      href="https://drive.google.com/file/d/1Rn33gBaYDhr0v1R6HJca3mNlYigvXJC9/view?usp=sharing"
-      target="_blank"
-      rel="noopener noreferrer"
-      >
-      PDF資料
-  　　</a>
-　　　</p>
 
-      <h1>
-        Biography & CV
-      </h1>
-
-      <h2>
-       v Biography
-      </h2>
+            <h2>v Graphic &amp; Editorial Design</h2>
 
       <p>
-      2001 青森県弘前市生まれ
-      <br />
-      2024 武蔵野美術大学造形学部建築学科 卒業
-      <br />
-      2024–2025 坂茂建築設計
-      <br />
-      2025– 美術作家・デザイナーとして活動
+        書籍、印刷物、ビジュアルデザイン、情報やコンセプトの視覚化。
       </p>
 
-      <h2>
-       v Selected Exhibitions
-      </h2>
+      <h2>v Architectural Visualization</h2>
 
       <p>
-      2026 alter. 2026, Tokyo
-      <br />
-      2026 ENCOUNTERS 2026, TODA HALL
-      <br />
-      2025 解体と記憶 — 人のあとに続く風景, 青森県立美術館
-      <br />
-      2026–27 大正⇆令和アヴァンギャルド, 弘前れんが倉庫美術館
+        建築CG、フォトリアルなビジュアライゼーション、建築・空間のコンセプト表現。
       </p>
 
-      <h2>
-       v Grants & Selections
-      </h2>
+      <h1>Biography &amp; CV</h1>
+
+      <h2>v Biography</h2>
 
       <p>
-      2025 文化庁メディア芸術クリエイター育成支援事業 創作支援
-      <br />
-      2026 文化庁メディア芸術クリエイター育成支援事業 発表支援
+        2001 青森県弘前市生まれ<br />
+        2024 武蔵野美術大学造形学部建築学科 卒業<br />
+        2024–2025 坂茂建築設計<br />
+        2025– 美術作家・デザイナーとして活動
       </p>
 
-      <h2>
-       v Selected Press
-      </h2>
+      <h2>v Selected Exhibitions</h2>
 
       <p>
-      2026 Forbes JAPAN “100 PEOPLE TO WATCH IN 2026” 30歳未満のフロントランナー50人 が選ぶ2026年に注目すべき100人とは 掲載
-      <br />
-      2026 designboom 掲載「Abandoned shed in rural Japan becomes monumental sculpture inspired by megaliths」
-      <br />
-      2026 Interni & Decor 掲載「Disassembly and Memory: When a Rural Japanese Shed Becomes a Megalith」
+        2026 alter. 2026, Tokyo<br />
+        2026 ENCOUNTERS 2026, TODA HALL<br />
+        2025 解体と記憶 — 人のあとに続く風景, 青森県立美術館<br />
+        2026–27 大正⇆令和アヴァンギャルド, 弘前れんが倉庫美術館
       </p>
 
-      <h1>
-        Open to Collaboration.
-      </h1>
+      <h2>v Grants &amp; Selections</h2>
 
       <p>
-      美術制作、展示・空間デザイン、グラフィック、建築ビジュアライゼーションなどのご依頼を受け付けています。
-      また、分野を横断する共同制作やリサーチ、まだ形の定まっていないプロジェクトについても、ぜひご相談ください。
+        2025 文化庁メディア芸術クリエイター育成支援事業 創作支援<br />
+        2026 文化庁メディア芸術クリエイター育成支援事業 発表支援
       </p>
 
-      <h2>
-        v Contact
-      </h2>
+      <h2>v Selected Press</h2>
+
+      <p>
+        2026 Forbes JAPAN “100 PEOPLE TO WATCH IN 2026” 30歳未満のフロントランナー50人 が選ぶ2026年に注目すべき100人とは 掲載<br />
+        2026 designboom 掲載「Abandoned shed in rural Japan becomes monumental sculpture inspired by megaliths」<br />
+        2026 Interni &amp; Decor 掲載「Disassembly and Memory: When a Rural Japanese Shed Becomes a Megalith」
+      </p>
+
+      <h1>Open to Collaboration.</h1>
+
+      <p>
+        美術制作、展示・空間デザイン、グラフィック、建築ビジュアライゼーションなどのご依頼を受け付けています。
+        また、分野を横断する共同制作やリサーチ、まだ形の定まっていないプロジェクトについても、ぜひご相談ください。
+      </p>
+
+      <h2>v Contact</h2>
 
       <p>
         Email:
-        <a href="mailto:goizmdesign@gmail.com">
-          goizmdesign@gmail.com
-        </a>
+        <a href="mailto:goizmdesign@gmail.com">goizmdesign@gmail.com</a>
       </p>
 
-      <h2>
-        v Follow / Social
-      </h2>
+      <h2>v Follow / Social</h2>
 
       <p>
         Instagram:
-        <a
-          href="https://instagram.com/go_izumita"
-          target="_blank"
-        >
-          @go_izumita
-        </a>
+        <a href="https://instagram.com/go_izumita" target="_blank">@go_izumita</a>
       </p>
 
       <p>
         X:
-        <a
-          href="https://x.com/go_izm"
-          target="_blank"
-        >
-          @go_izm
-        </a>
+        <a href="https://x.com/go_izm" target="_blank">@go_izm</a>
       </p>
 
       <p>
-      YouTube:
-       <a
-        href="https://www.youtube.com/@goizmdesign"
-        target="_blank"
-       >
-         @goizmdesign
-         </a>
+        YouTube:
+        <a href="https://www.youtube.com/@goizmdesign" target="_blank">@goizmdesign</a>
       </p>
 
       <p>
-      note:
-       <a
-       href="https://note.com/go_izm"
-        target="_blank"
-       >
-          @go_izm
-         </a>
+        note:
+        <a href="https://note.com/go_izm" target="_blank">@go_izm</a>
       </p>
-
-
     </main>
+
     <Footer />
   </body>
 </html>

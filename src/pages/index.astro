@@ -24,7 +24,7 @@ const works = [
     title: "ENCOUNTERS 2026",
     href: "/projects/encounters",
     cover: "toda-1.jpg",
-    photos: /^toda-\d+\.jpe?g$/i,
+    photos: /^toda-(?!4\.)\d+\.jpe?g$/i,
   },
   {
     title: "Disassembly and Memory",
@@ -141,10 +141,12 @@ const cards = works.map((work) => ({
   }
 
   @media (max-width: 767px) {
-    .home-grid {
-      grid-template-columns: min(100%, var(--card-width));
-    }
+  .home-grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 800px;
+    padding-inline: 0;
   }
+}
 
   .home-grid > .work-item {
     display: block;
