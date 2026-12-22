@@ -2,177 +2,26 @@
 import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import AboutContent from "../components/AboutContent.astro";
 ---
-
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
     <title>Go Izumita — About</title>
-
-    <meta
-      name="description"
-      content="Go Izumita is a Japanese artist and designer working across sculpture, installation, spatial design, graphic design, and architectural visualization."
-    />
-
+    <meta name="description" content="Go Izumita is an artist and architectural designer based in Tokyo and Hirosaki. Explore his work with dismantled buildings, exhibitions, CV and press materials." />
     <meta property="og:title" content="Go Izumita — About" />
-    <meta property="og:description" content="Artist / Architectural Designer" />
+    <meta property="og:description" content="Go Izumita is an artist and architectural designer based in Tokyo and Hirosaki. Explore his work with dismantled buildings, exhibitions, CV and press materials." />
     <meta property="og:image" content="https://goizumita.com/images/og.jpg" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://goizumita.com/about" />
-
     <link rel="canonical" href="https://goizumita.com/about" />
     <link rel="icon" href="/favicon.ico" />
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png" />
   </head>
-
   <body>
     <Header />
-
-    <main class="about">
-      <h1>
-        GO IZUMITA /<br />
-        泉田剛
-      </h1>
-
-      <h2>Artist / Architectural Designer</h2>
-
-      <p>
-        Born in Hirosaki, Aomori, Japan. Based in Tokyo and Hirosaki. His artistic practice involves dismantling and reconstructing disused buildings and structures, transforming them into sculptures and installations. By extracting materials from existing structures and rearranging them into new forms, he explores the relationships between materiality, memory, and space.
-      </p>
-
-      <p>
-        Drawing on his experience in architectural visualization and graphic design, he also works across exhibition and spatial design, as well as editorial design.
-      </p>
-
-      <figure class="portrait-figure">
-        <img
-          src="/images/portrait.png"
-          alt="Portrait of Go Izumita"
-          class="portrait"
-        />
-        <figcaption class="portrait-credit">Photography: Hayate Yagi</figcaption>
-      </figure>
-
-      <h1>Fields of Practice</h1>
-
-      <p>
-        With artistic practice at the core of his work, Izumita engages in projects involving architecture, space, and visual expression. His approach spans research, conceptual development, design, and production, adapting to the specific nature of each project.
-      </p>
-
-      <h2>v Art &amp; Installation</h2>
-
-      <p>
-        Conception and production of sculptures, installations, and art projects involving existing architecture and materials.
-      </p>
-
-      <h2>v Spatial &amp; Exhibition Design</h2>
-
-      <p>
-        Exhibition planning, spatial design, and the design and production of installations.
-      </p>
-
-            <h2>v Graphic &amp; Editorial Design</h2>
-
-      <p>
-        Books, printed materials, visual design, and the visualization of information and concepts.
-      </p>
-
-      <h2>v Architectural Visualization</h2>
-
-      <p>
-        Architectural CGI, photorealistic visualization, and conceptual representations of architecture and space.
-      </p>
-
-      <h1>Biography &amp; CV</h1>
-
-      <h2>v Biography</h2>
-
-      <p>
-        2001 Born in Hirosaki, Aomori, Japan<br />
-        2024 Graduated from the Department of Architecture, Musashino Art University<br />
-        2024–2025 Shigeru Ban Architects<br />
-        2025– Independent artist and designer
-      </p>
-
-      <h2>v Selected Exhibitions</h2>
-
-      <p>
-        2026–2027 Taisho ⇆ Reiwa Avant-garde, Hirosaki Museum of Contemporary Art<br />
-        2026 <a href="/projects/disassembly-and-frames">Disassembly and Frames</a>, Site of a former farm shed, Fujisaki, Aomori<br />
-        2026 <a href="/projects/technofossilarchive">alter. 2026</a>, Tokyo<br />
-        2026 <a href="/projects/encounters">ENCOUNTERS 2026</a>, TODA HALL, Tokyo<br />
-        2025 <a href="/projects/disassembly">Disassembly and Memory — Landscapes After Human Presence</a>, Aomori Museum of Art
-      </p>
-
-      <h2>v Grants &amp; Selections</h2>
-
-      <p>
-        2025 Media Arts Creator Development Support Program, Agency for Cultural Affairs — Creation Support<br />
-        2026 Media Arts Creator Development Support Program, Agency for Cultural Affairs — Presentation Support
-      </p>
-
-      <h2>v Selected Press</h2>
-
-      <p>
-        2026 Forbes JAPAN — "100 PEOPLE TO WATCH IN 2026"<br />
-        2026 designboom — "Abandoned shed in rural Japan becomes monumental sculpture inspired by megaliths"<br />
-        2026 Interni &amp; Decor — "Disassembly and Memory: When a Rural Japanese Shed Becomes a Megalith"
-      </p>
-
-      <h1>Open to Collaboration.</h1>
-
-      <p>
-        I welcome commissions in art, exhibition and spatial design, graphic design, and architectural visualization. I am also open to interdisciplinary collaborations, research initiatives, and projects that are still taking shape. Please feel free to get in touch.
-      </p>
-
-      <h2>v Contact</h2>
-
-      <p>
-        Email:
-        <a href="mailto:goizmdesign@gmail.com">goizmdesign@gmail.com</a>
-      </p>
-
-      <h2>v Follow / Social</h2>
-
-      <p>
-        Instagram:
-        <a
-          href="https://instagram.com/go_izumita"
-          target="_blank"
-          rel="noopener noreferrer"
-        >@go_izumita</a>
-      </p>
-
-      <p>
-        X:
-        <a
-          href="https://x.com/go_izm"
-          target="_blank"
-          rel="noopener noreferrer"
-        >@go_izm</a>
-      </p>
-
-      <p>
-        YouTube:
-        <a
-          href="https://www.youtube.com/@goizmdesign"
-          target="_blank"
-          rel="noopener noreferrer"
-        >@goizmdesign</a>
-      </p>
-
-      <p>
-        note:
-        <a
-          href="https://note.com/go_izm"
-          target="_blank"
-          rel="noopener noreferrer"
-        >@go_izm</a>
-      </p>
-    </main>
-
+    <AboutContent lang="en" />
     <Footer />
   </body>
 </html>

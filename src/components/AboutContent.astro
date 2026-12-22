@@ -1,0 +1,133 @@
+---
+interface Props { lang: "ja" | "en" }
+const { lang } = Astro.props
+---
+<main class="about" id="top">
+
+    <h1>{lang === "ja" ? <span>泉田剛 /<br />GO IZUMITA</span> : <span>GO IZUMITA /<br />泉田剛</span>}</h1>
+
+    <h2>{lang === "ja" ? <span>美術作家 / 建築デザイナー</span> : <span>Artist / Architectural Designer</span>}</h2>
+    <p>{lang === "ja" ? <span>2001年青森県弘前市生まれ。東京と弘前を拠点に活動。武蔵野美術大学造形学部建築学科卒業。坂茂建築設計を経て、2025年に活動を開始。</span> : <span>Born in Hirosaki, Aomori, Japan, in 2001. Based in Tokyo and Hirosaki. After graduating from the Department of Architecture at Musashino Art University and working at Shigeru Ban Architects, Go Izumita began his artistic practice in 2025.</span>}</p>
+    <p>{lang === "ja" ? <span>建築の解体を起点に、人の営みが途絶えた後に残る物質や風景に関心を寄せる。使われなくなった建築や構造物を自ら解体し、その断片を彫刻やインスタレーションへと再構成する。</span> : <span>Izumita takes apart disused buildings by hand and reassembles their fragments into sculptures and installations. His work explores the materials and landscapes that remain after people leave.</span>}</p>
+    <p>{lang === "ja" ? <span>建築が用途を失い、やがてその存在を知る人もいなくなったとき、そこに何を残すことができるのか。建築と遺跡のあいだにある造形の可能性を探っている。</span> : <span>What can remain on a site once a building has lost its purpose and everyone who remembers it is gone? This question guides his search for forms that lie somewhere between architecture and ruins.</span>}</p>
+    <nav class="jump"><a href="#cv">CV ↓</a><a href="#press">Press Kit ↓</a><a href="#contact">Contact ↓</a><a href="https://instagram.com/go_izumita">Instagram ↗</a></nav>
+    <figure class="portrait-figure"><img class="portrait" src="/images/portrait.png" alt="Go Izumita" /><figcaption class="portrait-credit" lang="en">Photography: Hayate Yagi</figcaption></figure>
+    <div role="region" id="statement">
+    <h1>Statement</h1>
+    <p>{lang === "ja" ? <span>建築をどのように終わらせるかもまた、建築家の仕事であると考えている。</span> : <span>I believe that deciding how a building comes to an end is also part of an architect’s work.</span>}</p>
+    <p>{lang === "ja" ? <span>人口が減少し、かつて人の生活を支えていた建築が次々とその役割を終えていく。そうした時代において、建築家の想像力は、これから建てられるものと同じように、これから失われていくものにも向けられるのではないだろうか。</span> : <span>As the population declines, more and more buildings that once sustained everyday life fall out of use. Could we, as architects, bring the same imagination to what is about to disappear as we do to what is about to be built?</span>}</p>
+    <p>{lang === "ja" ? <span>建物のどこを残し、どこを取り除くのか。取り出された物質にどのような形を与えるのか。そして、建物がなくなった場所にどのような風景をつくるのか。</span> : <span>Which parts of a building do we keep, and which do we remove? What forms might we give the materials we take out? What landscape do we make where the building once stood?</span>}</p>
+    <p>{lang === "ja" ? <span>私は、建築をつくることから解体することまでを一続きの設計行為として捉え、その先に生まれる風景を構想している。</span> : <span>I see the making and dismantling of a building as a continuous act of design. My work begins by imagining the landscape that follows.</span>}</p>
+    </div>
+    <div role="region" id="works">
+    <h1>Selected Works</h1>
+    <figure><img loading="lazy" src="/about/Texture_Displaced_1080x1350.jpg" alt="農機具小屋と同じ場所に立つ彫刻 / The farm shed and the sculpture on the same site" /><figcaption class="portrait-credit">Fujisaki, Aomori, Japan　2025–2026</figcaption></figure>
+    <h2>v Texture Displaced</h2>
+    <p>{lang === "ja" ? <span>青森県藤崎町にある祖父母の農機具小屋を解体し、その木材や鉄板を用いて26面体の彫刻を制作。青森県立美術館での展示を経て、かつて小屋が建っていた場所に再び設置した。</span> : <span>Izumita dismantled his grandparents’ farm shed in Fujisaki and reassembled its timber and sheet metal into a 26-sided sculpture. After exhibiting it at the Aomori Museum of Art, he brought the sculpture back to the spot where the shed had stood.</span>}</p>{lang === "ja" ? <span><a href="/jp/projects/disassembly">解体と記憶 — 人のあとに続く風景</a></span> : <span><a href="/projects/disassembly">Disassembly and Memory — Landscapes After Human Presence</a></span>} ↗<br />{lang === "ja" ? <span><a href="/jp/projects/disassembly-and-frames">解体と窓</a></span> : <span><a href="/projects/disassembly-and-frames">Disassembly and Frames</a></span>} ↗<p class="internal">{lang === "ja" ? <span><a href="/jp/projects">View all projects ↗</a></span> : <span><a href="/projects">View all projects ↗</a></span>}</p>
+    </div>
+    <div role="region" id="cv">
+    <h1>CV</h1><a class="dl" href="/about/Go_Izumita_CV_JP.pdf" download="Go_Izumita_CV_JP.pdf">日本語 — PDF ↓</a><a class="dl" href="/about/Go_Izumita_CV_EN.pdf" download="Go_Izumita_CV_EN.pdf">English — PDF ↓</a><small>2026.12</small>
+    <h2>v Biography</h2>
+    <div class="row"><time>2001</time><div>{lang === "ja" ? <span>青森県弘前市生まれ</span> : <span>Born in Hirosaki, Aomori, Japan</span>}</div></div>
+    <div class="row"><time>2024</time><div>{lang === "ja" ? <span>武蔵野美術大学造形学部建築学科 卒業</span> : <span>Graduated from the Department of Architecture, Musashino Art University</span>}</div></div>
+    <div class="row"><time>2024–25</time><div>{lang === "ja" ? <span>坂茂建築設計</span> : <span>Shigeru Ban Architects</span>}</div></div>
+    <div class="row"><time>2025–</time><div>{lang === "ja" ? <span>独立</span> : <span>Independent practice</span>}</div></div>
+    <h2>v Selected Exhibitions & Projects</h2>
+    <div class="row"><time>2026–27</time><div>{lang === "ja" ? <span>大正⇄令和アヴァンギャルド展、弘前れんが倉庫美術館、青森</span> : <span>Taisho⇄Reiwa Avant-garde, Hirosaki Museum of Contemporary Art, Aomori</span>}</div></div>
+    <div class="row"><time>2026</time><div>{lang === "ja" ? <span><a href="/jp/projects/disassembly-and-frames">解体と窓</a></span> : <span><a href="/projects/disassembly-and-frames">Disassembly and Frames</a></span>}{lang === "ja" ? <span>、旧農機具小屋跡地、青森県藤崎町</span> : <span>, Former farm shed site, Fujisaki, Aomori</span>}</div></div>
+    <div class="row"><time>2026</time><div>{lang === "ja" ? <span><a href="/jp/projects/technofossilarchive">alter. 2026</a></span> : <span><a href="/projects/technofossilarchive">alter. 2026</a></span>}{lang === "ja" ? <span>、日本橋三井ホール、東京<br />Technofossil Archive（共同制作）</span> : <span>, Nihonbashi Mitsui Hall, Tokyo<br />Technofossil Archive (collaborative project)</span>}</div></div>
+    <div class="row"><time>2026</time><div>{lang === "ja" ? <span><a href="/jp/projects/encounters">ENCOUNTERS 2026</a></span> : <span><a href="/projects/encounters">ENCOUNTERS 2026</a></span>}{lang === "ja" ? <span>、TODA HALL、東京</span> : <span>, TODA HALL, Tokyo</span>}</div></div>
+    <div class="row"><time>2025</time><div>{lang === "ja" ? <span><a href="/jp/projects/disassembly">解体と記憶 — 人のあとに続く風景</a></span> : <span><a href="/projects/disassembly">Disassembly and Memory — Landscapes After Human Presence</a></span>}{lang === "ja" ? <span>、青森県立美術館 コミュニティギャラリー、青森</span> : <span>, Community Gallery, Aomori Museum of Art, Aomori</span>}</div></div>
+    <h2>v Grants & Selections</h2>
+    <div class="row"><time>2026</time><div><a href="https://creators.j-mediaarts.bunka.go.jp/project/2026-es17">{lang === "ja" ? <span>文化庁メディア芸術クリエイター育成支援事業<br />国内クリエイター発表支援プログラム</span> : <span>Agency for Cultural Affairs, Japan — Media Arts Creator Development Support Program (Presentation)</span>}</a></div></div>
+    <div class="row"><time>2025</time><div><a href="https://creators.j-mediaarts.bunka.go.jp/project/2025-ps01">{lang === "ja" ? <span>文化庁メディア芸術クリエイター育成支援事業<br />国内クリエイター創作支援プログラム</span> : <span>Agency for Cultural Affairs, Japan — Media Arts Creator Development Support Program (Creation)</span>}</a></div></div>
+    <h2>v Selected Press</h2>
+    <div class="row"><time>2026</time><div>Forbes JAPAN — 100 People to Watch in 2026</div></div>
+    <div class="row"><time>2026</time><div><a href="https://www.designboom.com/art/abandoned-shed-rural-japan-monumental-sculpture-megaliths-disassembly-memory-go-izumita/">designboom ↗</a></div></div>
+    <div class="row"><time>2026</time><div><a href="https://www.interndeco.com/en/articles/disassembly-and-memory-when-a-rural-japanese-shed-becomes-a-megalith">Interni &amp; Decor ↗</a></div></div><div class="internal"><a href="/text">Texts & Talks ↗</a></div>
+    </div>
+    <div role="region" id="press">
+    <h1>Press Kit</h1>
+    <p>{lang === "ja" ? <span>展覧会、出版、報道等にご利用いただける略歴と作家紹介文です。</span> : <span>CVs and artist biographies for exhibitions, publications and press coverage.</span>}</p>
+    <h2>v Curriculum Vitae</h2><a class="dl" href="/about/Go_Izumita_CV_JP.pdf" download="Go_Izumita_CV_JP.pdf">日本語 — PDF ↓</a><a class="dl" href="/about/Go_Izumita_CV_EN.pdf" download="Go_Izumita_CV_EN.pdf">English — PDF ↓</a>
+    <h2>v Biography</h2>
+    <div class="bio"><details><summary>日本語・短文（92字）</summary>
+    <p>美術作家・建築デザイナー。2001年青森県弘前市生まれ。東京と弘前を拠点に活動。建築の解体を設計の一部と捉え、使われなくなった建物の木材や鉄板を彫刻やインスタレーションへと再構成する。</p></details><button type="button" aria-label="Copy 日本語・短文（92字）">Copy</button></div>
+    <div class="bio"><details><summary>日本語・標準（195字）</summary>
+    <p>美術作家・建築デザイナー。2001年青森県弘前市生まれ。東京と弘前を拠点に活動。建築の解体を設計の一部と捉え、彫刻やインスタレーションを制作する。青森県藤崎町で祖父母の農機具小屋を自ら解体し、木材や鉄板を26面体の彫刻《Texture Displaced》へと再構成した。小屋を知る人がいなくなった後も、造形はそこに人がいたことを伝えられるか。建築と遺跡のあいだに生まれる風景を探っている。</p></details><button type="button" aria-label="Copy 日本語・標準（195字）">Copy</button></div>
+    <div class="bio"><details><summary>English / Short（34 words）</summary>
+    <p>Go Izumita is an artist and architectural designer based in Tokyo and Hirosaki, Japan. He treats dismantling as part of architectural design, turning timber and sheet metal from disused buildings into sculptures and installations.</p></details><button type="button" aria-label="Copy English / Short（34 words）">Copy</button></div>
+    <div class="bio"><details><summary>English / Extended（85 words）</summary>
+    <p>Go Izumita is an artist and architectural designer. Born in Hirosaki, Japan, in 2001, he works between Tokyo and Hirosaki. He approaches dismantling a building as part of its design. In Fujisaki, Aomori, he took apart his grandparents’ farm shed by hand and reassembled its timber and sheet metal into Texture Displaced, a 26-sided sculpture. Once everyone who remembers the shed is gone, can its new form still convey that people were once there? His sculptures and installations explore the landscape between architecture and ruins.</p></details><button type="button" aria-label="Copy English / Extended（85 words）">Copy</button></div><br /><a class="dl" href="/about/Go_Izumita_Bio_JP_EN.txt" download="Go_Izumita_Bio_JP_EN.txt">JP + EN — TXT ↓</a>
+    <h2>v Portrait & Artwork Images</h2><div class="photos"><img loading="lazy" src="/images/portrait.png" alt="Go Izumita" /><img loading="lazy" src="/images/fujisaki-1.jpg" alt="Texture Displaced" /><img loading="lazy" src="/images/fujisaki-30.jpg" alt="Disassembly and Frames at night" /><img loading="lazy" src="/images/fujisaki-58.jpg" alt="Light installation" /></div><small>01　Hayate Yagi　 /　02–04　Asuka Yazawa</small>
+    <p>{lang === "ja" ? <span>掲載用の高解像度画像をご希望の方は、媒体名とご希望の写真をお知らせください。掲載の際は、各画像に指定のクレジットを添えてください。</span> : <span>For high-resolution images, please include your publication name and preferred images in your request. Please include the supplied photo credits.</span>}</p><a href="mailto:goizmdesign@gmail.com?subject=Go%20Izumita%20%2F%20Press%20images">{lang === "ja" ? <span>掲載用画像を依頼する ↗</span> : <span>Request press images ↗</span>}</a>
+    </div>
+    <div role="region" id="contact">
+    <h1>Contact</h1>
+    <p>{lang === "ja" ? <span>建築の解体に伴うプロジェクト、作品制作、建築設計のご依頼や共同設計のご相談を受け付けています。</span> : <span>I welcome commissions and collaborations in art, architecture and the dismantling of buildings.</span>}</p>
+    <h2>v {lang === "ja" ? <span>Disassembly / 解体</span> : <span>Disassembly</span>}</h2>
+    <p>{lang === "ja" ? <span>解体や建て替えを予定している建築の調査、残す部分や素材の検討、解体の過程を取り入れた作品制作、解体後の敷地や風景の構想。</span> : <span>Site research, identifying parts and materials to retain, making art through dismantling, and planning the landscape after a building is removed.</span>}</p>
+    <h2>v {lang === "ja" ? <span>Art / 美術</span> : <span>Art</span>}</h2>
+    <p>{lang === "ja" ? <span>彫刻、インスタレーション、パブリックアートの制作。美術館やギャラリーでの展示、地域や企業とのアートプロジェクト。</span> : <span>Sculpture, installations, public art, exhibitions and collaborative projects with communities and companies.</span>}</p>
+    <h2>v {lang === "ja" ? <span>Architecture / 建築</span> : <span>Architecture</span>}</h2>
+    <p>{lang === "ja" ? <span>新築・改修の設計および共同設計、空間・展示設計。</span> : <span>Design and co-design of new buildings and renovations, spatial design and exhibition design.</span>}</p>
+    <div class="inquiries">
+      <p class="invite">{lang === "ja" ? <span>解体を検討している建物や、まだ具体的な計画の定まっていない土地についても、構想の初期段階からご相談ください。</span> : <span>Please feel free to get in touch early, even if you are still considering whether to dismantle a building or deciding what to do with a site.</span>}</p>
+      <p>{lang === "ja" ? <span>取材、寄稿、講演のご依頼も下記までお問い合わせください。</span> : <span>For interviews, writing and speaking engagements, please contact me by email.</span>}</p>
+      <a class="mail" href="mailto:goizmdesign@gmail.com">goizmdesign@gmail.com</a>
+      <div class="social"><a href="https://instagram.com/go_izumita">Instagram</a><a href="https://x.com/go_izm">X</a><a href="https://www.youtube.com/@goizmdesign">YouTube</a><a href="https://note.com/go_izm">note</a></div>
+    </div>
+    <p style="text-align:center;margin-top:60px;margin-bottom:60px;"><a href="#">Back to top ↑</a></p>
+    </div>
+    </main>
+<style>
+  /* Type, headings, paragraph spacing, portrait and links use global.css. */
+  [role="region"] { scroll-margin-top: 96px; }
+  .jump, .social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin-block: 1em;
+  }
+  #works figure { margin: 0 0 24px; }
+  #works img { display: block; margin-bottom: 6px; }
+  .row { display: grid; grid-template-columns: 6em minmax(0, 1fr); }
+  .dl { display: inline-block; margin-right: 1em; }
+  .bio { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  details { flex: 1; min-width: 0; }
+  summary { cursor: pointer; padding-block: 8px; }
+  button {
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    padding: 8px 0;
+    text-decoration: underline;
+    text-underline-offset: .12em;
+  }
+  .photos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+  .photos img { display: block; object-fit: cover; aspect-ratio: 2/3; margin-bottom: 6px; }
+  .photos + small { font-size: 12px; line-height: 1.4; }
+  @media (max-width: 600px) {
+    .jump, .social { column-gap: 10px; }
+    .row { grid-template-columns: 5.5em minmax(0, 1fr); }
+  }
+
+  .inquiries { margin: 32px 0 24px; padding-top: 20px; border-top: 1px solid currentColor; }
+  .inquiries .invite { margin-top: 0; text-wrap: pretty; }
+  .inquiries .mail { display: inline-block; font-size: 15px; margin-top: 4px; }
+  .inquiries .social { margin: 0; gap: 4px 20px; }
+  .inquiries .social a { display: inline-flex; min-height: 40px; align-items: center; }
+  @media (max-width: 600px) {
+    .inquiries .mail { font-size: 14px; }
+  }
+</style>
+<script is:inline>
+document.querySelectorAll('.bio button').forEach(btn=>btn.onclick=async()=>{
+const p=btn.parentElement.querySelector('p'),d=p.parentElement;
+try{await navigator.clipboard.writeText(p.textContent);btn.textContent='Copied'}
+catch(e){d.open=true;const range=document.createRange();range.selectNodeContents(p);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);btn.textContent=document.execCommand('copy')?'Copied':'Selected'}
+setTimeout(()=>btn.textContent='Copy',1700)
+});
+</script>
