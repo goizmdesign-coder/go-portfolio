@@ -51,7 +51,10 @@ const labels: Record<string,string> = jp
  <div id="types" role="group" aria-label={jp?"種別で絞り込み":"Filter by type"} hidden>
   {Object.entries(labels).map(([key,name])=><button type="button" data-kind={key} aria-pressed={key?"false":"true"}>{name}</button>)}
  </div>
- <input hidden type="search" id="query" placeholder="Search" aria-label={jp?"記事を検索":"Search entries"} />
+ <div class="search-field">
+ <input hidden type="text" role="searchbox" inputmode="search" enterkeyhint="search" id="query" placeholder="Search" aria-label={jp?"記事を検索":"Search entries"} />
+ <button class="clear-query" type="button" hidden aria-label={jp?"検索語を消去":"Clear search"}>×</button>
+ </div>
  <div class="entries">
  {items.map(item=>(
   <a class="entry" data-type={item.kind} data-terms={[item.kind, item.ja.title,item.en.title,item.ja.source,item.en.source].join(" ")} href={item.url} target="_blank" rel="noopener noreferrer">
@@ -78,8 +81,10 @@ const labels: Record<string,string> = jp
  let kind = '';
  const label = trigger.textContent;
  const search = root.querySelector('input');
+ const clear = root.querySelector('.clear-query');
  const rows = [...entries.children];
  const update = () => {
+   clear.hidden = search.hidden || !search.value;
    const q = search.value.trim().toLowerCase();
    for (const row of rows) {
      row.hidden = !!((kind && row.dataset.type !== kind) ||
@@ -90,6 +95,15 @@ const labels: Record<string,string> = jp
    root.querySelector('[aria-controls=query]').classList.toggle('used',!!q);
  };
  search.oninput = update;
+ clear.onmousedown = e => e.preventDefault();
+ clear.onclick = () => {
+   search.value = '';
+   search.focus({preventScroll:true});
+   update();
+ };
+ search.onkeydown = e => {
+   if (e.key === 'Escape' && !e.isComposing && search.value) clear.click();
+ };
  function toggleFilter(open, restore = false) {
    filter.hidden = !open;
    trigger.setAttribute('aria-expanded',String(open));
@@ -146,8 +160,10 @@ main.archive { max-width:1200px; margin:0 auto; padding:20px 0 64px; font-size:1
 .archive button:is(:hover,[aria-pressed=true],[aria-expanded=true],.used) {color:black}
 .archive input {display:block;width:100%;border-bottom:1px solid;margin:0 0 20px;font-size:16px;min-height:40px}
 .archive input {font-weight:700}
-.archive #query {appearance:none;-webkit-appearance:none;border-radius:0;caret-color:#000}
-.archive #query:focus {outline:none;box-shadow:none;border-bottom:2px solid #000}
+.archive .search-field {position:relative}
+.archive .clear-query {position:absolute;top:0;right:0;display:flex;align-items:center;justify-content:flex-end;width:44px;height:44px;color:#000;font:400 21px/1 "Helvetica Neue",Helvetica,Arial,sans-serif}
+.archive #query {min-height:44px;padding-right:46px;appearance:none;-webkit-appearance:none;border-radius:0;caret-color:#000}
+.archive #query:focus {outline:none;box-shadow:none;border-bottom:1px solid #000}
 .archive button {-webkit-tap-highlight-color:transparent}
 .archive button:focus-visible {outline:none;text-decoration:underline;text-underline-offset:4px}
 .archive input::placeholder {font:inherit}
@@ -165,7 +181,8 @@ main.archive { max-width:1200px; margin:0 auto; padding:20px 0 64px; font-size:1
 }
 .archive #types button[aria-pressed=true] {text-decoration:underline;text-underline-offset:4px}
 @media(hover:hover){.archive #types button:hover {text-decoration:underline;text-underline-offset:4px}}
-.entries {display:grid;gap:30px}
+.entries {display:grid;gap:12px}
+@media(max-width:767px){.entries {row-gap:18px}}
 .archive a.entry {display:block;color:inherit;text-decoration:none;scroll-margin-top:100px}
 .archive img {width:100%;height:auto;margin:0;display:block}
 .entry span,.entry strong {display:block;overflow-wrap:anywhere}
@@ -175,8 +192,7 @@ main.archive { max-width:1200px; margin:0 auto; padding:20px 0 64px; font-size:1
 .archive .entry img {aspect-ratio:3/2;object-fit:cover;margin-bottom:10px}
 @media(max-width:650px){
  main.archive {font-size:clamp(11px,3vw,13px);padding-top:9px}
- .entries {gap:clamp(19px,5.7vw,30px)}
- .entries {grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
+ .entries {grid-template-columns:repeat(2,minmax(0,1fr))}
  .tools {margin-bottom:10px}
 }
 </style>
