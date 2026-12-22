@@ -23,8 +23,6 @@ import Footer from "../components/Footer.astro";
   <div class="tools">
     <button aria-controls="types" aria-expanded="false">Filter</button>
     <button aria-controls="query" aria-expanded="false">Search</button>
-    <button data-mode="grid" aria-pressed="false">Grid</button>
-    <button data-mode="list" aria-pressed="true">List</button>
   </div>
   <div id="types" role="group" aria-label="Filter by type" hidden>
     <button type="button" data-kind="" aria-pressed="true">All</button>
@@ -232,7 +230,9 @@ import Footer from "../components/Footer.astro";
      update();
    };
    choice.onkeydown = e => {
-     const step = {ArrowDown:2,ArrowUp:-2,ArrowRight:1,ArrowLeft:-1}[e.key];
+     const columns = getComputedStyle(filter).gridTemplateColumns.split(' ').length;
+     const stride = columns === choices.length ? 1 : columns;
+     const step = {ArrowDown:stride,ArrowUp:-stride,ArrowRight:1,ArrowLeft:-1}[e.key];
      if (!step) return;
      e.preventDefault();
      choices[(index+step+choices.length)%choices.length].focus();
@@ -252,11 +252,6 @@ import Footer from "../components/Footer.astro";
    searchButton.setAttribute('aria-expanded',String(!search.hidden));
    if (!search.hidden) search.focus();
    else { search.value=''; update(); }
- };
- const views = root.querySelectorAll('[data-mode]');
- for (const view of views) view.onclick = () => {
-   entries.classList.toggle('grid',view.dataset.mode==='grid');
-   views.forEach(v=>v.setAttribute('aria-pressed',String(v===view)));
  };
  update();
 })();
@@ -278,24 +273,32 @@ main.archive { max-width:1200px; margin:0 auto; padding:20px 0 64px; font-size:1
 .archive button {-webkit-tap-highlight-color:transparent}
 .archive button:focus-visible {outline:none;text-decoration:underline;text-underline-offset:4px}
 .archive input::placeholder {font:inherit}
-.archive #types {display:grid;grid-template-columns:1fr 1fr;column-gap:20px;max-width:420px;margin:-6px 0 22px;border-block:1px solid #111;font-size:13px;font-weight:700}
+.archive #types {display:grid;grid-template-columns:1fr 1fr;column-gap:20px;width:100%;margin:-6px 0 22px;font-size:13px;font-weight:700}
 .archive #types button {display:flex;align-items:center;justify-content:space-between;color:#111;text-align:left}
-.archive #types button:nth-child(n+3) {border-top:1px solid #dedede}
+@media(max-width:599px){
+ .archive #types button:nth-child(n+3) {border-top:1px solid #dedede}
+}
+@media(min-width:600px) and (max-width:899px){
+ .archive #types {grid-template-columns:repeat(4,1fr);max-width:440px}
+ .archive #types button:nth-child(n+5) {border-top:1px solid #dedede}
+}
+@media(min-width:900px){
+ .archive #types {grid-template-columns:repeat(8,max-content);justify-content:start;column-gap:24px}
+}
 .archive #types button[aria-pressed=true] {text-decoration:underline;text-underline-offset:4px}
 @media(hover:hover){.archive #types button:hover {text-decoration:underline;text-underline-offset:4px}}
 .entries {display:grid;gap:30px}
-.archive a.entry {display:grid;grid-template-columns: min(30%,216px) 1fr;gap:clamp(16px,4.8vw,42px);align-items:center;color:inherit;text-decoration:none;scroll-margin-top:100px}
+.archive a.entry {display:block;color:inherit;text-decoration:none;scroll-margin-top:100px}
 .archive img {width:100%;height:auto;margin:0;display:block}
 .entry span,.entry strong {display:block;overflow-wrap:anywhere}
 .entry strong {font-weight:700}
 .entry:hover strong,.entry:focus-visible strong {text-decoration:underline;text-underline-offset:.18em}
-.entries.grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));align-items:start}
-.archive .grid a {display:block}
-.grid img {aspect-ratio:3/2;object-fit:cover;margin-bottom:10px}
+.entries {grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));align-items:start}
+.archive .entry img {aspect-ratio:3/2;object-fit:cover;margin-bottom:10px}
 @media(max-width:650px){
  main.archive {font-size:clamp(11px,3vw,13px);padding-top:9px}
  .entries {gap:clamp(19px,5.7vw,30px)}
- .entries.grid {grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
+ .entries {grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
  .tools {margin-bottom:10px}
 }
 </style>
