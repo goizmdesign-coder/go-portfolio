@@ -76,6 +76,12 @@ const projectsHref = isJP ? "/jp/projects" : "/projects";
     </a>
   </nav>
 </header>
+<!-- Texts & Talks JP navigation -->
+{(Astro.url.pathname === '/jp' || Astro.url.pathname.startsWith('/jp/')) && (
+  <script is:inline>
+    document.querySelector('.site-header .nav-texts')?.setAttribute('href','/jp/text');
+  </script>
+)}
 
 <style>
   .site-header {
