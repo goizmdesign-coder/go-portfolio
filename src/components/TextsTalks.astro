@@ -10,9 +10,7 @@ const page = base + "/text";
 const title = jp ? "Texts & Talks — 泉田剛" : "Texts & Talks — Go Izumita";
 const description = jp ? "泉田剛の執筆、登壇、インタビュー、展示レポート、掲載記事。" : "Writing, talks, interviews, exhibition reports and press coverage by and about Go Izumita.";
 const origin = "https://www.goizumita.com";
-const labels: Record<string,string> = jp
- ? {"":"すべて",PODCAST:"ポッドキャスト",FEATURE:"特集",TALK:"トーク",REPORT:"レポート",PRESS:"報道",ESSAY:"エッセイ",COMIC:"漫画"}
- : {"":"All",PODCAST:"Podcast",FEATURE:"Feature",TALK:"Talk",REPORT:"Report",PRESS:"Press",ESSAY:"Essay",COMIC:"Comic"};
+const labels: Record<string,string> = {PODCAST:"ポッドキャスト",FEATURE:"特集",TALK:"トーク",REPORT:"レポート",PRESS:"報道",ESSAY:"エッセイ",COMIC:"漫画"};
 ---
 <html lang={lang}>
 <head>
@@ -44,20 +42,9 @@ const labels: Record<string,string> = jp
  </nav>
 </header>
 <main class="archive" aria-label="Texts &amp; Talks">
- <div class="tools">
-  <button aria-controls="types" aria-expanded="false">Filter</button>
-  <button aria-controls="query" aria-expanded="false">Search</button>
- </div>
- <div id="types" role="group" aria-label={jp?"種別で絞り込み":"Filter by type"} hidden>
-  {Object.entries(labels).map(([key,name])=><button type="button" data-kind={key} aria-pressed={key?"false":"true"}>{name}</button>)}
- </div>
- <div class="search-field">
- <input hidden type="text" role="searchbox" inputmode="search" enterkeyhint="search" id="query" placeholder="Search" aria-label={jp?"記事を検索":"Search entries"} />
- <button class="clear-query" type="button" hidden aria-label={jp?"検索語を消去":"Clear search"}>×</button>
- </div>
  <div class="entries">
  {items.map(item=>(
-  <a class="entry" data-type={item.kind} data-terms={[item.kind, item.ja.title,item.en.title,item.ja.source,item.en.source].join(" ")} href={item.url} target="_blank" rel="noopener noreferrer">
+  <a class="entry" href={item.url} target="_blank" rel="noopener noreferrer">
    <img src={item.image} alt="" />
    <span>
     <span>{jp?labels[item.kind]:item.kind}</span>
@@ -67,119 +54,15 @@ const labels: Record<string,string> = jp
   </a>
  ))}
  </div>
- <p hidden role="status">{jp?"該当する記事がありません":"No results"}</p>
 </main>
 <Footer />
 
-<script is:inline>
-(() => {
- const root = document.querySelector('.archive');
- const entries = root.querySelector('.entries');
- const filter = root.querySelector('#types');
- const trigger = root.querySelector('[aria-controls=types]');
- const choices = [...filter.querySelectorAll('button')];
- let kind = '';
- const label = trigger.textContent;
- const search = root.querySelector('input');
- const clear = root.querySelector('.clear-query');
- const rows = [...entries.children];
- const update = () => {
-   clear.hidden = search.hidden || !search.value;
-   const q = search.value.trim().toLowerCase();
-   for (const row of rows) {
-     row.hidden = !!((kind && row.dataset.type !== kind) ||
-       !(row.dataset.terms+' '+row.textContent).toLowerCase().includes(q));
-   }
-   root.querySelector('[role=status]').hidden = rows.some(r => !r.hidden);
-   root.querySelector('[aria-controls=types]').classList.toggle('used',!!kind);
-   root.querySelector('[aria-controls=query]').classList.toggle('used',!!q);
- };
- search.oninput = update;
- clear.onmousedown = e => e.preventDefault();
- clear.onclick = () => {
-   search.value = '';
-   search.focus({preventScroll:true});
-   update();
- };
- search.onkeydown = e => {
-   if (e.key === 'Escape' && !e.isComposing && search.value) clear.click();
- };
- function toggleFilter(open, restore = false) {
-   filter.hidden = !open;
-   trigger.setAttribute('aria-expanded',String(open));
-   if (open) choices.find(el=>el.dataset.kind===kind).focus({preventScroll:true});
-   else if (restore) trigger.focus({preventScroll:true});
- }
- trigger.onclick = () => toggleFilter(filter.hidden);
- choices.forEach((choice,index) => {
-   choice.onclick = () => {
-     kind = choice.dataset.kind;
-     choices.forEach(el=>el.setAttribute('aria-pressed',String(el===choice)));
-     trigger.textContent = kind ? label+' · '+choice.textContent : label;
-     toggleFilter(false,true);
-     update();
-   };
-   choice.onkeydown = e => {
-     const columns = getComputedStyle(filter).gridTemplateColumns.split(' ').length;
-     const stride = columns === choices.length ? 1 : columns;
-     const step = {ArrowDown:stride,ArrowUp:-stride,ArrowRight:1,ArrowLeft:-1}[e.key];
-     if (!step) return;
-     e.preventDefault();
-     choices[(index+step+choices.length)%choices.length].focus();
-   };
- });
- document.addEventListener('keydown',e=>{
-   if (e.key==='Escape' && !filter.hidden) toggleFilter(false,true);
- });
- const closeOutside = e=>{
-   if (!filter.hidden && !filter.contains(e.target) && !trigger.contains(e.target)) toggleFilter(false);
- };
- document.addEventListener('pointerdown',closeOutside);
- document.addEventListener('focusin',closeOutside);
- const searchButton = root.querySelector('[aria-controls=query]');
- searchButton.onclick = () => {
-   search.hidden = !search.hidden;
-   searchButton.setAttribute('aria-expanded',String(!search.hidden));
-   if (!search.hidden) search.focus();
-   else { search.value=''; update(); }
- };
- update();
-})();
-</script>
 </body></html>
 <style>
 
 .site-header{align-items:flex-start}.site-name,.header-nav a{white-space:nowrap}@media(max-width:600px){.site-header{display:grid;grid-template-columns:1fr auto;align-items:center;padding-block:6px 10px}.site-header .site-name{grid-area:1 / 1;z-index:1;justify-self:start;align-self:start;display:inline-flex;align-items:center;min-height:26px;font-size:18px!important;line-height:1.2}.site-header .header-nav{grid-area:1 / 1 / 2 / -1;display:grid;grid-template-columns:max-content max-content 1fr auto auto;grid-template-areas:".        .     .     jp    en" "projects about texts store store";align-items:center;column-gap:clamp(10px,3.5vw,18px);row-gap:2px}.site-header .header-nav a{display:inline-flex;align-items:center;justify-self:start;min-height:26px;font-size:13px!important;line-height:1.2}.header-nav .nav-projects{grid-area:projects}.header-nav .nav-about{grid-area:about}.header-nav .nav-texts{grid-area:texts}.header-nav .nav-jp{grid-area:jp}.header-nav .nav-en{grid-area:en}.site-header .header-nav .nav-store{grid-area:store;justify-self:end}}
 
-main.archive { max-width:1200px; margin:0 auto; padding:20px 0 64px; font-size:14px;line-height:1.5;font-family:inherit; color:#050505 }
-.archive [hidden] { display:none!important }
-.tools {display:flex;flex-wrap:wrap;gap:1.1em; font-size:13px;font-weight:700;margin:0 0 14px}
-.archive button,.archive input {background:none;color:inherit;font:inherit;border:0;border-radius:0;padding:0}
-.archive button {cursor:pointer;color:#858585;min-height:44px}
-.archive button:is(:hover,[aria-pressed=true],[aria-expanded=true],.used) {color:black}
-.archive input {display:block;width:100%;border-bottom:1px solid;margin:0 0 20px;font-size:16px;min-height:40px}
-.archive input {font-weight:700}
-.archive .search-field {position:relative}
-.archive .clear-query {position:absolute;top:0;right:0;display:flex;align-items:center;justify-content:flex-end;width:44px;height:44px;color:#000;font:400 21px/1 "Helvetica Neue",Helvetica,Arial,sans-serif}
-.archive #query {min-height:44px;padding-right:46px;appearance:none;-webkit-appearance:none;border-radius:0;caret-color:#000}
-.archive #query:focus {outline:none;box-shadow:none;border-bottom:1px solid #000}
-.archive button {-webkit-tap-highlight-color:transparent}
-.archive button:focus-visible {outline:none;text-decoration:underline;text-underline-offset:4px}
-.archive input::placeholder {font:inherit}
-.archive #types {display:grid;grid-template-columns:1fr 1fr;column-gap:20px;width:100%;margin:-6px 0 22px;font-size:13px;font-weight:700}
-.archive #types button {display:flex;align-items:center;justify-content:space-between;color:#111;text-align:left}
-@media(max-width:599px){
- .archive #types button:nth-child(n+3) {border-top:1px solid #dedede}
-}
-@media(min-width:600px) and (max-width:899px){
- .archive #types {grid-template-columns:repeat(4,1fr);max-width:440px}
- .archive #types button:nth-child(n+5) {border-top:1px solid #dedede}
-}
-@media(min-width:900px){
- .archive #types {grid-template-columns:repeat(8,max-content);justify-content:start;column-gap:24px}
-}
-.archive #types button[aria-pressed=true] {text-decoration:underline;text-underline-offset:4px}
-@media(hover:hover){.archive #types button:hover {text-decoration:underline;text-underline-offset:4px}}
+main.archive { max-width:1200px; margin:0 auto; padding:0 0 64px; font-size:14px;line-height:1.5;font-family:inherit; color:#050505 }
 .entries {display:grid;gap:12px}
 @media(max-width:767px){.entries {row-gap:18px}}
 .archive a.entry {display:block;color:inherit;text-decoration:none;scroll-margin-top:100px}
@@ -190,8 +73,8 @@ main.archive { max-width:1200px; margin:0 auto; padding:20px 0 64px; font-size:1
 .entries {grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));align-items:start}
 .archive .entry img {aspect-ratio:3/2;object-fit:cover;margin-bottom:10px}
 @media(max-width:650px){
- main.archive {font-size:clamp(11px,3vw,13px);padding-top:9px}
+ main.archive {font-size:clamp(11px,3vw,13px)}
  .entries {grid-template-columns:repeat(2,minmax(0,1fr))}
- .tools {margin-bottom:10px}
+
 }
 </style>
