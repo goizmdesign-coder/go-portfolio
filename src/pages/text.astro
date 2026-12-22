@@ -26,7 +26,16 @@ import Footer from "../components/Footer.astro";
     <button data-mode="grid" aria-pressed="false">Grid</button>
     <button data-mode="list" aria-pressed="true">List</button>
   </div>
-  <select hidden id="types" aria-label="Filter by type"><option value="">All</option><option>PODCAST</option><option>FEATURE</option><option>TALK</option><option>REPORT</option><option>PRESS</option><option>ESSAY</option><option>COMIC</option></select>
+  <div id="types" role="group" aria-label="Filter by type" hidden>
+    <button type="button" data-kind="" aria-pressed="true">All</button>
+    <button type="button" data-kind="PODCAST" aria-pressed="false">Podcast</button>
+    <button type="button" data-kind="FEATURE" aria-pressed="false">Feature</button>
+    <button type="button" data-kind="TALK" aria-pressed="false">Talk</button>
+    <button type="button" data-kind="REPORT" aria-pressed="false">Report</button>
+    <button type="button" data-kind="PRESS" aria-pressed="false">Press</button>
+    <button type="button" data-kind="ESSAY" aria-pressed="false">Essay</button>
+    <button type="button" data-kind="COMIC" aria-pressed="false">Comic</button>
+  </div>
   <input hidden type="search" id="query" placeholder="Search" aria-label="Search entries" />
   <div class="entries">
     <a class="entry" data-type="TALK" href="https://www.youtube.com/watch?v=ufw1q5aOuwA" target="_blank" rel="noopener noreferrer">
@@ -53,14 +62,7 @@ import Footer from "../components/Footer.astro";
         <span>東奥日報（Web東奥）, 2026</span>
       </span>
     </a>
-    <a class="entry" data-type="PRESS" href="https://mutsushimpo.com/news/6oaepnhx/" target="_blank" rel="noopener noreferrer">
-      <img src="/texts/18.webp" alt="" />
-      <span>
-        <span>PRESS</span>
-        <strong>「前衛」キーワードに大正と令和の作家展／青森県弘前</strong>
-        <span>陸奥新報, 2026</span>
-      </span>
-    </a>
+    
     <a class="entry" data-type="PRESS" href="https://hirosaki.keizai.biz/headline/2855/" target="_blank" rel="noopener noreferrer">
       <img src="/texts/17.webp" alt="" />
       <span>
@@ -197,29 +199,60 @@ import Footer from "../components/Footer.astro";
 (() => {
  const root = document.querySelector('.archive');
  const entries = root.querySelector('.entries');
- const filter = root.querySelector('select');
+ const filter = root.querySelector('#types');
+ const trigger = root.querySelector('[aria-controls=types]');
+ const choices = [...filter.querySelectorAll('button')];
+ let kind = '';
  const search = root.querySelector('input');
  const rows = [...entries.children];
  const update = () => {
    const q = search.value.trim().toLowerCase();
    for (const row of rows) {
-     row.hidden = !!((filter.value && row.dataset.type !== filter.value) ||
+     row.hidden = !!((kind && row.dataset.type !== kind) ||
        !row.textContent.toLowerCase().includes(q));
    }
    root.querySelector('[role=status]').hidden = rows.some(r => !r.hidden);
-   root.querySelector('[aria-controls=types]').classList.toggle('used',!!filter.value);
+   root.querySelector('[aria-controls=types]').classList.toggle('used',!!kind);
    root.querySelector('[aria-controls=query]').classList.toggle('used',!!q);
  };
- filter.onchange = search.oninput = update;
- for (const button of root.querySelectorAll('[aria-controls]')) {
-   const field = document.getElementById(button.getAttribute('aria-controls'));
-   button.onclick = () => {
-     field.hidden = !field.hidden;
-     button.setAttribute('aria-expanded',String(!field.hidden));
-     if (!field.hidden) field.focus();
-     else { field.value=''; update(); }
-   };
+ search.oninput = update;
+ function toggleFilter(open, restore = false) {
+   filter.hidden = !open;
+   trigger.setAttribute('aria-expanded',String(open));
+   if (open) choices.find(el=>el.dataset.kind===kind).focus({preventScroll:true});
+   else if (restore) trigger.focus({preventScroll:true});
  }
+ trigger.onclick = () => toggleFilter(filter.hidden);
+ choices.forEach((choice,index) => {
+   choice.onclick = () => {
+     kind = choice.dataset.kind;
+     choices.forEach(el=>el.setAttribute('aria-pressed',String(el===choice)));
+     trigger.textContent = kind ? 'Filter · '+choice.textContent : 'Filter';
+     toggleFilter(false,true);
+     update();
+   };
+   choice.onkeydown = e => {
+     const step = {ArrowDown:2,ArrowUp:-2,ArrowRight:1,ArrowLeft:-1}[e.key];
+     if (!step) return;
+     e.preventDefault();
+     choices[(index+step+choices.length)%choices.length].focus();
+   };
+ });
+ document.addEventListener('keydown',e=>{
+   if (e.key==='Escape' && !filter.hidden) toggleFilter(false,true);
+ });
+ const closeOutside = e=>{
+   if (!filter.hidden && !filter.contains(e.target) && !trigger.contains(e.target)) toggleFilter(false);
+ };
+ document.addEventListener('pointerdown',closeOutside);
+ document.addEventListener('focusin',closeOutside);
+ const searchButton = root.querySelector('[aria-controls=query]');
+ searchButton.onclick = () => {
+   search.hidden = !search.hidden;
+   searchButton.setAttribute('aria-expanded',String(!search.hidden));
+   if (!search.hidden) search.focus();
+   else { search.value=''; update(); }
+ };
  const views = root.querySelectorAll('[data-mode]');
  for (const view of views) view.onclick = () => {
    entries.classList.toggle('grid',view.dataset.mode==='grid');
@@ -234,13 +267,22 @@ import Footer from "../components/Footer.astro";
 body :global(.site-header) { background:white }
 main.archive { max-width:1200px; margin:0 auto; padding:20px 0 64px; font-size:14px;line-height:1.5;font-family:inherit; color:#050505 }
 .archive [hidden] { display:none!important }
-.tools {display:flex;gap:1.1em; font-size:clamp(16px,4.6vw,23px);font-weight:700;margin:0 0 14px}
-.archive button,.archive input,.archive select {background:none;color:inherit;font:inherit;border:0;border-radius:0;padding:0}
+.tools {display:flex;flex-wrap:wrap;gap:1.1em; font-size:13px;font-weight:700;margin:0 0 14px}
+.archive button,.archive input {background:none;color:inherit;font:inherit;border:0;border-radius:0;padding:0}
 .archive button {cursor:pointer;color:#858585;min-height:44px}
 .archive button:is(:hover,[aria-pressed=true],[aria-expanded=true],.used) {color:black}
-.archive input,.archive select {display:block;width:100%;border-bottom:1px solid;margin:0 0 20px;font-size:16px;min-height:40px}
-.archive input,.archive select {font-weight:700}
-.archive option,.archive input::placeholder {font:inherit}
+.archive input {display:block;width:100%;border-bottom:1px solid;margin:0 0 20px;font-size:16px;min-height:40px}
+.archive input {font-weight:700}
+.archive #query {appearance:none;-webkit-appearance:none;border-radius:0;caret-color:#000}
+.archive #query:focus {outline:none;box-shadow:none;border-bottom:2px solid #000}
+.archive button {-webkit-tap-highlight-color:transparent}
+.archive button:focus-visible {outline:none;text-decoration:underline;text-underline-offset:4px}
+.archive input::placeholder {font:inherit}
+.archive #types {display:grid;grid-template-columns:1fr 1fr;column-gap:20px;max-width:420px;margin:-6px 0 22px;border-block:1px solid #111;font-size:13px;font-weight:700}
+.archive #types button {display:flex;align-items:center;justify-content:space-between;color:#111;text-align:left}
+.archive #types button:nth-child(n+3) {border-top:1px solid #dedede}
+.archive #types button[aria-pressed=true] {text-decoration:underline;text-underline-offset:4px}
+@media(hover:hover){.archive #types button:hover {text-decoration:underline;text-underline-offset:4px}}
 .entries {display:grid;gap:30px}
 .archive a.entry {display:grid;grid-template-columns: min(30%,216px) 1fr;gap:clamp(16px,4.8vw,42px);align-items:center;color:inherit;text-decoration:none;scroll-margin-top:100px}
 .archive img {width:100%;height:auto;margin:0;display:block}
