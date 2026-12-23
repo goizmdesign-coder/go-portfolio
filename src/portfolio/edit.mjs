@@ -1,0 +1,91 @@
+import { encounters } from './encounters.mjs'
+import sizes from './sizes.mjs'
+const museum='https://www.hirosaki-moca.jp/exhibitions/avant-garde/'
+const projects={
+ 'texture-displaced':['art research','解体 農機具小屋 彫刻 展覧会 作品 藤崎 弘前 青森 東京 建築 遺跡 2025 2026 2027 テクスチャーディスプレイスド sculpture shed exhibition Fujisaki Tokyo Hirosaki Aomori'],
+ 'disassembly-and-frames':['art exhibition','Texture Displaced 解体と窓 光 藤崎 Fujisaki'],
+ 'disassembly':['art exhibition','Texture Displaced 解体と記憶 青森 Aomori'],
+ 'encounters':['art exhibition','Texture Displaced 解体 東京 Tokyo'],
+ 'technofossilarchive':['art exhibition research','産業化石 alter. フロッキー加工 テクノフォッシル 東京 Tokyo'],
+ 'architecture-complexity-mapping':['architecture research','卒業設計 建築'],
+ 'revolve':['architecture','ステージ 空間設計'],
+ 'africaya-renovation':['architecture','改修 アフリカ屋']
+}
+const filterButtons=labels=>labels.map(([k,l])=>`<button type="button" data-key="${k}" aria-pressed="false">${l}</button>`).join('')
+function toolbar(text,jp){
+ const controls=text?filterButtons([['writing','Writing'],['talks','Talks'],['press','Press'],['notes','Research Notes']]):
+ `<button type="button" aria-controls="go-options" aria-expanded="false">Filter</button>
+ <button type="button" class="go-search" aria-controls="go-query" aria-expanded="false">Search</button>
+ <div class="go-options" id="go-options" hidden>${filterButtons([['','All'],['art','Art'],['exhibition','Exhibitions'],['architecture','Architecture & Space'],['research','Research']])}</div>
+ <input id="go-query" type="search" aria-label="Search projects" placeholder="${jp?'作品名、場所、年、キーワード':'Title, location, year, keyword'}" hidden>`
+ return `<div class="go-tools" role="group" aria-label="${jp?'絞り込み':'Filters'}">${controls}<output hidden class="go-status" aria-live="polite"></output></div>`
+}
+export function edit(html,path,css,client){
+ path=path.replace(/\/+$/,'')||'/'
+ const jp=/^\/jp(\/|$)/.test(path), base=jp?'/jp':'', route=path.slice(base.length)||'/'
+ const work=base+'/projects/texture-displaced'
+ if(!html.includes('site-header')||html.includes('id="go-edition"'))return html
+ html=html.replace('</head>',()=>`<style id="go-edition">${css}</style></head>`)
+ .replace(/<header\b[^>]*>[\s\S]*?<\/header>/i,h=>h.replace(/<a\b[^>]*class="[^"]*nav-store[^"]*"[^>]*>\s*Store\s*<\/a>/i,a=>a.replace(/href="[^"]*"/,`href="${base}/about#contact"`).replace(/ (target|rel)="[^"]*"/g,'').replace('Store','Contact')))
+ .replace(/<footer>\s*<\/footer>/g,'')
+ .replace('</body>','<footer class="go-store"><a href="https://goizm.base.shop/" target="_blank" rel="noopener noreferrer">Store</a></footer></body>')
+ const main=(fn)=>{html=html.replace(/(<main\b[^>]*>)([\s\S]*?)(<\/main>)/i,(_,start,body,end)=>start+fn(body)+end)}
+ if(route==='/projects/texture-displaced'){
+  html=html.replace(/<header\b[^>]*>[\s\S]*?<\/header>/i,h=>h.replace(/<a\b[^>]*class="nav-(jp|en|texts)\b[^"]*"[^>]*>/gi,(a,key)=>a.replace(/href="[^"]*"/, 'href="'+(key==='texts'?base+'/text':(key==='jp'?'/jp':'')+route)+'"')))
+ }
+ if(route==='/'){
+  main(body=>`<section class="go-on" aria-label="On View"><b>On View</b><a href="${museum}" target="_blank" rel="noopener noreferrer">${jp?'大正⇄令和アヴァンギャルド展':'Taisho ⇄ Reiwa Avant-garde'} &#8599;&#65038;</a><span>${jp?'弘前れんが倉庫美術館':'Hirosaki Museum of Contemporary Art'}</span><time>2026.12.04 – 2027.05.16</time></section><script>if(Date.now()>=Date.parse('2027-05-17T00:00:00+09:00'))document.querySelector('.go-on').hidden=true</script>`+body)
+ }
+ if(route==='/projects'||route==='/text'){
+  const text=route==='/text'
+  main(body=>{
+   if(!text)body=`<a class="project-row" href="${work}"><div>Texture Displaced</div><div>${jp?'彫刻':'Sculpture'}</div><div>${jp?'青森県藤崎町':'Fujisaki, Aomori'}</div><div>2025–2026</div></a>`+body
+   return toolbar(text,jp)+body.replace(/<a\b[^>]*class="(?:project-row|entry)"[^>]*>[\s\S]*?<\/a>/gi,a=>{
+    let tags,words=''
+    if(text){
+     tags=/トーク|ポッドキャスト|>\s*(TALK|PODCAST)S?\s*</i.test(a)?'talks':
+      /エッセイ|漫画|>\s*(ESSAY|COMIC)\s*</i.test(a)?'writing':
+      /creators\.j-mediaarts\.bunka\.go\.jp|中間面談|初回面談|最終面談|クリエイター座談会/i.test(a)?'notes':'press'
+    }else{
+     const slug=a.match(/projects\/([^"?#/]+)/)?.[1]
+     ;[tags,words]=projects[slug]||['','']
+    }
+    return a.replace('<a ',`<a data-tags="${tags}" data-words="${words}" `)
+   })
+  })
+  html=html.replace('</body>',()=>`<script>${client}</script></body>`)
+ }
+ if(route==='/about')main(b=>b.replace(/(<h2[^>]*>\s*v\s*)Texture Displaced/i,`$1<a href="${work}">Texture Displaced</a>`))
+ if(route.startsWith('/projects/'))main(body=>{
+  body=body.replace(/(<p\b[^>]*>\s*)(Members\s*\/\s*Credits|Exhibition|Support|Photo Credits|Photos?|Credits)(\s*<\/p>)/gi,'$1<strong>$2</strong>$3')
+  if(route==='/projects/revolve'&&!body.includes('Photo Credits')){
+   body=body.replace(/(<\/p>\s*)(?=<img\b)/i,'$1<p lang="en"><strong>Photo Credits</strong></p> <p lang="en">ReiSato / TaishiTani</p> ')
+  }
+  if(!body.includes('<strong>Photo Credits</strong>')){
+   body=body.replace(/<p\b[^>]*>\s*(?:Exhibition )?Photo(?:graphy)?(?:\s*:\s*| by )[^<]+<\/p>/i,
+    credit=>'<p lang="en"><strong>Photo Credits</strong></p>'+credit)
+  }
+  if(route==='/projects/encounters')body=encounters(body,jp)
+  if(['/projects/disassembly','/projects/disassembly-and-frames','/projects/encounters'].includes(route))
+   body=body.replace(/(<img\b[^>]*>)/,`<a class="go-related" href="${work}">Texture Displaced →</a>$1`)
+  const photos=[...body.matchAll(/<img\b[^>]*>/gi)]
+  if(photos.length>5){
+   const figures=body.includes('<figure>')
+   const from=figures?body.lastIndexOf('<figure>',photos[5].index):photos[5].index
+   const to=figures?body.indexOf('</figure>',photos.at(-1).index)+9:photos.at(-1).index+photos.at(-1)[0].length
+   const video=body.slice(from,to).match(/<div class="video-wrapper"[^>]*>[\s\S]*?<\/div>/)?.[0]||''
+   const rest=body.slice(from,to).replace(video,'').replace(/<img\b[^>]*>/gi,i=>i.includes('loading=')?i:i.replace('<img','<img loading="lazy"'))
+   body=body.slice(0,from)+`<details class="go-more"><summary><span class="more">View all photographs</span><span class="less">Show fewer photographs</span></summary>${rest}</details>`+video+body.slice(to)
+  }
+  return body
+ })
+ if(route.startsWith('/projects/')||route==='/about'){
+  main(body=>body.replace(/<img\b[^>]*>/gi,img=>{
+   const key=img.match(/src="[^"]*\/([^/"]+)"/)?.[1]
+   const size=sizes[key]
+   if(!size||/ (width|height|style)=/.test(img))return img
+   return img.replace('<img',`<img style="aspect-ratio:auto ${size[0]}/${size[1]}"`)
+  }))
+ }
+ return html
+}

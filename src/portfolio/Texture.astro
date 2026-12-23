@@ -1,0 +1,62 @@
+---
+import '../styles/global.css'
+import Header from '../components/Header.astro'
+import Footer from '../components/Footer.astro'
+const jp=Astro.props.jp
+const pick=(ja:string,en:string)=>jp?ja:en
+const base=jp?'/jp':''
+const link=(slug:string)=>base+'/projects/'+slug
+const url='https://www.goizumita.com'+link('texture-displaced')
+const intro=pick('青森県藤崎町の祖父母の家にあった農機具小屋を自ら解体し、その木材や鉄板、窓を26面体の彫刻に組み直した。青森と東京での展示を経て、2026年11月、彫刻を小屋のあった場所に戻した。','I dismantled a farm shed on my grandparents’ property in Fujisaki, Aomori, and reassembled its timber, sheet metal and windows into a 26-sided sculpture. After exhibiting it in Aomori and Tokyo, I returned the sculpture to the site of the shed in November 2026.')
+const history=[
+ ['2025.11.29 – 12.07',pick('解体と記憶 — 人のあとに続く風景','Disassembly and Memory — Landscapes After Us'),pick('青森県立美術館 コミュニティギャラリー A/B','Aomori Museum of Art, Community Gallery A/B'),link('disassembly')],
+ ['2026.02.28 – 03.08','ENCOUNTERS 2026','TODA HALL & CONFERENCE TOKYO',link('encounters')],
+ ['2026.11.22 – 11.23',pick('解体と窓','Disassembly and Frames'),pick('旧農機具小屋跡地、青森県藤崎町','Site of the former farm shed, Fujisaki, Aomori'),link('disassembly-and-frames')],
+ ['2026.12.04 – 2027.05.16',pick('大正⇄令和アヴァンギャルド展','Taisho ⇄ Reiwa Avant-garde'),pick('弘前れんが倉庫美術館','Hirosaki Museum of Contemporary Art'),'https://www.hirosaki-moca.jp/exhibitions/avant-garde/']
+]
+const scenes=[
+ [pick('青森県立美術館','Aomori Museum of Art')+' / 2025','Hayate Yagi',['Aomori-main','Aomori-3','Aomori-1']],
+ ['ENCOUNTERS / 2026','Ryujin',['toda-2','toda-5']],
+ [pick('青森県藤崎町','Fujisaki, Aomori')+' / 2026','Asuka Yazawa',['fujisaki-2','fujisaki-47','fujisaki-58','fujisaki-5','fujisaki-30','fujisaki-15']]
+] as const
+---
+<html lang={jp?'ja':'en'}>
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Texture Displaced — {pick('泉田剛 / Go Izumita','Go Izumita')}</title>
+<meta name="description" content={intro}/><link rel="canonical" href={url}/>
+<meta property="og:title" content="Texture Displaced — Go Izumita"/><meta property="og:url" content={url}/>
+<meta property="og:image" content="https://www.goizumita.com/images/fujisaki-1.jpg"/>
+<link rel="icon" href="/favicon.ico"/>
+</head>
+<body><Header/>
+<main class="go-work">
+<h1>Texture Displaced</h1>
+<p>2025–2026　{pick('彫刻','Sculpture')}</p>
+<figure><img src="/images/fujisaki-1.jpg" alt={pick('小屋の跡地に立つ《Texture Displaced》','Texture Displaced on the site of the former shed')} fetchpriority="high"/><figcaption>Fujisaki, Aomori / 2026　Photo by Asuka Yazawa</figcaption></figure>
+<p>{intro}</p>
+<h2>{pick('作品情報','Work details')}</h2>
+<dl>
+<dt>{pick('作品名','Title')}</dt><dd>Texture Displaced</dd>
+<dt>{pick('作家','Artist')}</dt><dd>{pick('泉田剛','Go Izumita')}</dd>
+<dt>{pick('制作年','Year')}</dt><dd>2025–2026</dd>
+<dt>{pick('素材','Materials')}</dt><dd>{pick('旧農機具小屋の木材、鉄板、ガラスなど','Timber, sheet metal, glass and other materials from the shed')}</dd>
+<dt>{pick('寸法','Dimensions')}</dt><dd>{pick('高さ約3 m、各辺1,200 mm','Approx. 3 m high, each edge 1,200 mm')}</dd>
+<dt>{pick('構成','Structure')}</dt><dd>{pick('正三角形22面、正方形4面','22 equilateral triangles and 4 squares')}</dd>
+</dl>
+<h2>{pick('展示歴','Exhibition history')}</h2>
+<ol class="go-history">{history.map(([date,title,place,href])=><li><time>{date}</time><div><a href={href}>{title}</a><br/>{place}</div></li>)}</ol>
+<h2>Photographs</h2>
+{scenes.map(([scene,credit,files])=>files.map((name,i)=><figure><img src={'/images/'+name+'.jpg'} loading="lazy" alt={'Texture Displaced, '+scene+' — '+(i+1)}/><figcaption>{scene}　Photo by {credit}</figcaption></figure>))}
+<aside class="related-project" aria-label={pick('関連作品','Related project')}>
+  <h2>{pick('関連作品','Related project')}</h2>
+  <a href={link('disassembly-and-frames')}>{pick('解体と窓','Disassembly and Frames')}<span aria-hidden="true">→</span></a>
+  <p>{pick('小屋の跡地に戻した彫刻の内部を、2日間だけ公開した。かつての屋根や外壁に囲まれ、パネルの隙間から藤崎町の風景を眺める。','For two days, visitors could step inside the sculpture on the site of the former shed. Surrounded by its old roof and walls, they looked out at Fujisaki through gaps between the panels.')}</p>
+</aside>
+<style is:global>
+.go-work .related-project{margin:64px 0 96px;padding-top:18px;border-top:1px solid #ddd;font-size:13px}
+.go-work .related-project h2{margin:0 0 10px;font-size:12px;font-weight:400;line-height:normal}
+.go-work .related-project a{font-size:18px;font-weight:600;line-height:1.5}
+.go-work .related-project p{max-width:40em;margin:8px 0 0;line-height:1.7}
+</style>
+</main><Footer/></body></html>
