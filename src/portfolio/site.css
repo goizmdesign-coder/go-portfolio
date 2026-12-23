@@ -1,6 +1,10 @@
 .site-header .header-nav a.nav-store[href*="#contact"]{color:#000}
 .site-header .header-nav a.nav-store[href*="#contact"]:hover{color:blue}
-.go-store{display:block;width:100%;text-align:center;padding:48px 0 18px;font:bold 13px Helvetica,Arial,sans-serif}
+html{scroll-padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+.go-store{position:fixed;z-index:999;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom,0px));margin:0;padding:0;border:0;background:transparent;pointer-events:none;font:bold 13px Helvetica,Arial,sans-serif}
+.go-store a{display:inline-flex;align-items:center;justify-content:center;min-width:52px;min-height:44px;background:transparent;pointer-events:auto}
+@media print{.go-store{display:none}}
 .go-store a,.go-on a,.go-work a,.go-related{color:blue;text-decoration:underline;text-underline-offset:2px}
 .go-on{grid-column:1/-1;display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 22px;font-size:13px;line-height:1.55;margin:2px 0 14px}
 .go-on a{color:inherit}.go-on a:hover{color:blue}.go-on time{font-variant-numeric:tabular-nums}
