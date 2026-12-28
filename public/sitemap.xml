@@ -1,37 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-  <url>
-    <loc>https://goizumita.com/</loc>
-  </url>
-
-  <url>
-    <loc>https://goizumita.com/about</loc>
-  </url>
-
-  <url>
-    <loc>https://goizumita.com/projects</loc>
-  </url>
-
-  <url>
-    <loc>https://goizumita.com/projects/disassembly</loc>
-  </url>
-
-  <url>
-    <loc>https://goizumita.com/projects/encounters</loc>
-  </url>
-
-  <url>
-    <loc>https://goizumita.com/projects/revolve</loc>
-  </url>
-
-  <url>
-    <loc>https://goizumita.com/projects/architecture-complexity-mapping</loc>
-  </url>
-
-  <url>
-    <loc>https://goizumita.com/jp</loc>
-  </url>
-
+  <url><loc>https://www.goizumita.com/</loc></url>
+  <url><loc>https://www.goizumita.com/projects</loc></url>
+  <url><loc>https://www.goizumita.com/text</loc></url>
+  <url><loc>https://www.goizumita.com/about</loc></url>
+  <url><loc>https://www.goizumita.com/projects/texture-displaced</loc></url>
+  <url><loc>https://www.goizumita.com/projects/disassembly</loc></url>
+  <url><loc>https://www.goizumita.com/projects/disassembly-and-frames</loc></url>
+  <url><loc>https://www.goizumita.com/projects/encounters</loc></url>
+  <url><loc>https://www.goizumita.com/projects/technofossilarchive</loc></url>
+  <url><loc>https://www.goizumita.com/projects/revolve</loc></url>
+  <url><loc>https://www.goizumita.com/projects/architecture-complexity-mapping</loc></url>
+  <url><loc>https://www.goizumita.com/projects/africaya-renovation</loc></url>
+  <url><loc>https://www.goizumita.com/jp</loc></url>
+  <url><loc>https://www.goizumita.com/jp/projects</loc></url>
+  <url><loc>https://www.goizumita.com/jp/text</loc></url>
+  <url><loc>https://www.goizumita.com/jp/about</loc></url>
+  <url><loc>https://www.goizumita.com/jp/projects/texture-displaced</loc></url>
+  <url><loc>https://www.goizumita.com/jp/projects/disassembly</loc></url>
+  <url><loc>https://www.goizumita.com/jp/projects/disassembly-and-frames</loc></url>
+  <url><loc>https://www.goizumita.com/jp/projects/encounters</loc></url>
+  <url><loc>https://www.goizumita.com/jp/projects/technofossilarchive</loc></url>
+  <url><loc>https://www.goizumita.com/jp/projects/revolve</loc></url>
+  <url><loc>https://www.goizumita.com/jp/projects/architecture-complexity-mapping</loc></url>
+  <url><loc>https://www.goizumita.com/jp/projects/africaya-renovation</loc></url>
 </urlset>

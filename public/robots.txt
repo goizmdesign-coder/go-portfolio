@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://goizumita.com/sitemap.xml
+Sitemap: https://www.goizumita.com/sitemap.xml

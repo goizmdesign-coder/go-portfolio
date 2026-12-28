@@ -13,9 +13,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 .go-tools button:hover,.go-tools button[aria-pressed=true],.go-tools button[aria-expanded=true],.go-more summary{color:blue}
 .go-tools button[aria-pressed=true]{text-decoration-thickness:2px}
 .go-tools [hidden],.project-list [hidden],.archive .entries [hidden],.go-on[hidden]{display:none!important}
-.go-tools .go-search{margin-left:auto}
-.go-tools .go-options{display:flex;flex-wrap:wrap;gap:0 20px;width:100%;order:2}
-.go-tools input{width:100%;font:inherit;font-size:16px;padding:9px 0;border:0;border-bottom:1px solid currentColor;background:white;color:black;order:3}
+.go-tools 
 .go-status{font-size:12px;order:4;width:100%;margin:6px 0 0}
 main.project-list .project-row{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr) minmax(0,1.2fr) 10ch;gap:12px;line-height:1.5}
 main.project-list .project-row div{white-space:normal;overflow-wrap:anywhere}
@@ -26,7 +24,7 @@ main.project-list .project-row div{white-space:normal;overflow-wrap:anywhere}
 .go-more[open] summary:after{content:"−"}.go-more:not([open]) .less,.go-more[open] .more{display:none}
 .go-more img{display:block;width:100%;height:auto;margin-bottom:24px}
 .go-related{display:inline-block;font-weight:bold;margin:0 0 22px}
-.go-work{font-size:14px;line-height:1.65}.go-work h1{letter-spacing:-.04em;text-wrap:balance}
+.go-work{font-size:14px;line-height:1.65}/* Project titles use the shared main h1 typography at every breakpoint. */
 .go-work h2{font-size:14px;margin:32px 0 12px}.go-work figure{margin:24px 0}.go-work figure img{display:block;margin:0}
 .go-work figcaption{margin-top:6px;font-size:12px}
 .go-work dl,.go-history li{display:grid;grid-template-columns:145px 1fr;gap:6px 14px}
@@ -39,7 +37,57 @@ main.project-list .project-row div{white-space:normal;overflow-wrap:anywhere}
 main.project-list .project-row{grid-template-columns:1fr auto;gap:3px 6px}
 .project-row div:first-child{font-weight:bold}.project-row div:nth-child(2),.project-row div:nth-child(3){grid-column:1/-1;font-size:12px}
 .project-row div:last-child{grid-area:1/2}
-.go-work h1{font-size:clamp(36px,10vw,56px)}.go-work dl{grid-template-columns:76px 1fr}
+.go-work dl{grid-template-columns:76px 1fr}
 .go-history li{display:block}.go-history time{display:block}
 }
 @media(max-width:360px){.go-tools{column-gap:10px;font-size:11px}.site-header .header-nav{column-gap:8px!important}}
+
+main.archive .entries a.entry[data-tags] img[data-frame]{width:100%;display:block;aspect-ratio:16/9;height:auto;object-fit:cover;background:#f5f5f5;margin:0 0 10px}
+main.archive .entries a.entry[data-tags] img[data-frame=contain]{object-fit:contain;object-position:center}
+main.project-list .go-tools{align-items:flex-start;column-gap:18px}
+.go-categories{display:flex;align-items:baseline;flex:1 1 0;gap:0 21px;flex-wrap:wrap;min-width:0}
+.go-categories button{white-space:nowrap}
+@media(max-width:600px){
+ .go-categories{column-gap:clamp(9px,3.2vw,16px)}
+ main.project-list .go-tools{margin-bottom:13px;column-gap:12px}
+ main.project-list .go-tools button{font-size:12px;min-height:34px}
+ main.archive .entries a.entry[data-tags] img[data-frame]{margin-bottom:8px}
+}
+@media(max-width:385px){.go-categories{column-gap:10px}main.project-list .go-tools{column-gap:7px}}
+
+@media(max-width:363px){.go-categories{max-width:236px;column-gap:16px}}
+@media(min-width:768px){
+ main.about{width:100%;max-width:760px}
+ main.about .portrait-figure{max-width:600px;margin-inline:auto}
+}
+
+
+.go-profile,.go-intro,.go-work-copy,.go-section-copy{display:contents}
+main.about #cv .row + .internal{padding-block-start:1lh}
+@media(min-width:900px){
+ main.about{max-width:1200px;--about-heading:clamp(42px,4.8vw,60px);--about-space:clamp(64px,6vw,84px)}
+ main.about > :is(.go-profile,#statement,#cv,#works,#press,#contact){
+  width:100%;max-width:1200px;margin:var(--about-space) auto;display:grid;
+  grid-template-columns:minmax(0,33fr) minmax(0,67fr);column-gap:clamp(40px,5vw,72px);align-items:start
+ }
+ main.about > .go-profile{margin-top:44px}
+ main.about .go-profile .portrait-figure{grid-area:1/1;margin:0;width:100%}
+ main.about .go-profile img.portrait{width:100%;height:auto;margin:0 0 6px!important}
+ main.about .go-intro{display:block;grid-area:1/2;min-width:0}
+ main.about :is(.go-intro,#statement,#cv,#works,#press,#contact) h1{margin:0;font-size:var(--about-heading);line-height:1.04}
+ main.about .go-intro p{font-size:14px;line-height:1.65;margin-block:16px}
+ main.about .go-intro .jump{margin:24px 0 0}
+ main.about #works{grid-template-rows:auto 1fr}
+ main.about #works > figure{grid-area:1/1/3/2;width:100%;margin:0}
+ main.about #works > h1{grid-area:1/2}
+ main.about #works .go-work-copy{display:block;grid-area:2/2;min-width:0;font-size:14px;line-height:1.65}
+ main.about #works .go-work-copy p{margin-block:16px}
+ main.about #works .go-work-copy .internal{margin:24px 0 0}
+ main.about .go-section-copy{display:block;font-size:14px;line-height:1.65;min-width:0;overflow-wrap:anywhere}
+ main.about .go-section-copy p{margin:0 0 1em}
+ main.about .go-section-copy p:last-child{margin-bottom:0}
+ main.about #cv h2{margin:32px 0 10px;line-height:1.4}
+ main.about #cv .row{margin:0;line-height:1.6;grid-template-columns:6.5em minmax(0,1fr);font-variant-numeric:tabular-nums}
+ main.about #cv .row+.row{margin-top:6px}
+ main.about #cv .row+.internal{margin-top:0}
+}

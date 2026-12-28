@@ -1,25 +1,41 @@
+import { deliver } from './delivery.mjs'
 import { news } from './news.mjs'
 import { encounters } from './encounters.mjs'
 import sizes from './sizes.mjs'
 const museum='https://www.hirosaki-moca.jp/exhibitions/avant-garde/'
 const projects={
- 'texture-displaced':['art research','解体 農機具小屋 彫刻 展覧会 作品 藤崎 弘前 青森 東京 建築 遺跡 2025 2026 2027 テクスチャーディスプレイスド sculpture shed exhibition Fujisaki Tokyo Hirosaki Aomori'],
- 'disassembly-and-frames':['art exhibition','Texture Displaced 解体と窓 光 藤崎 Fujisaki'],
- 'disassembly':['art exhibition','Texture Displaced 解体と記憶 青森 Aomori'],
- 'encounters':['art exhibition','Texture Displaced 解体 東京 Tokyo'],
- 'technofossilarchive':['art exhibition research','産業化石 alter. フロッキー加工 テクノフォッシル 東京 Tokyo'],
- 'architecture-complexity-mapping':['architecture research','卒業設計 建築'],
- 'revolve':['architecture','ステージ 空間設計'],
- 'africaya-renovation':['architecture','改修 アフリカ屋']
+ 'texture-displaced':'art research',
+ 'disassembly-and-frames':'art exhibition',
+ 'disassembly':'art exhibition',
+ 'encounters':'art exhibition',
+ 'technofossilarchive':'art exhibition research',
+ 'architecture-complexity-mapping':'architecture research',
+ 'revolve':'architecture',
+ 'africaya-renovation':'architecture'
 }
 const filterButtons=labels=>labels.map(([k,l])=>`<button type="button" data-key="${k}" aria-pressed="false">${l}</button>`).join('')
 function toolbar(text,jp){
  const controls=text?filterButtons([['writing','Writing'],['talks','Talks'],['press','Press'],['notes','Research Notes']]):
- `<button type="button" aria-controls="go-options" aria-expanded="false">Filter</button>
- <button type="button" class="go-search" aria-controls="go-query" aria-expanded="false">Search</button>
- <div class="go-options" id="go-options" hidden>${filterButtons([['','All'],['art','Art'],['exhibition','Exhibitions'],['architecture','Architecture & Space'],['research','Research']])}</div>
- <input id="go-query" type="search" aria-label="Search projects" placeholder="${jp?'作品名、場所、年、キーワード':'Title, location, year, keyword'}" hidden>`
+ `<div class="go-categories">${filterButtons([['','All'],['art','Art'],['exhibition','Exhibitions'],['architecture','Architecture & Space'],['research','Research']])}</div>`
  return `<div class="go-tools" role="group" aria-label="${jp?'絞り込み':'Filters'}">${controls}<output hidden class="go-status" aria-live="polite"></output></div>`
+}
+// Keep each section's original links, anchors and nested content together.
+function aboutColumns(body){
+ const changes=[]
+ for(const m of body.matchAll(/<div\b[^>]*\bid="(?:statement|cv|press|contact)"[^>]*>\s*<h1\b[^>]*>[\s\S]*?<\/h1>/g)){
+  const start=m.index+m[0].length
+  const tags=/<\/?div\b[^>]*>/gi
+  tags.lastIndex=start
+  let depth=1,tag
+  while((tag=tags.exec(body))){
+   depth+=tag[0][1]==='/'?-1:1
+   if(!depth){changes.push([start,tag.index]);break}
+  }
+ }
+ for(const [start,end] of changes.reverse()){
+  body=body.slice(0,start)+'<div class="go-section-copy">'+body.slice(start,end)+'</div>'+body.slice(end)
+ }
+ return body
 }
 export function edit(html,path,css,client){
  path=path.replace(/\/+$/,'')||'/'
@@ -42,16 +58,16 @@ export function edit(html,path,css,client){
   main(body=>{
    if(!text)body=`<a class="project-row" href="${work}"><div>Texture Displaced</div><div>${jp?'彫刻':'Sculpture'}</div><div>${jp?'青森県藤崎町':'Fujisaki, Aomori'}</div><div>2025–2026</div></a>`+body
    return toolbar(text,jp)+body.replace(/<a\b[^>]*class="(?:project-row|entry)"[^>]*>[\s\S]*?<\/a>/gi,a=>{
-    let tags,words=''
+    let tags
     if(text){
      tags=/トーク|ポッドキャスト|>\s*(TALK|PODCAST)S?\s*</i.test(a)?'talks':
       /エッセイ|漫画|>\s*(ESSAY|COMIC)\s*</i.test(a)?'writing':
       /creators\.j-mediaarts\.bunka\.go\.jp|中間面談|初回面談|最終面談|クリエイター座談会/i.test(a)?'notes':'press'
     }else{
      const slug=a.match(/projects\/([^"?#/]+)/)?.[1]
-     ;[tags,words]=projects[slug]||['','']
+     tags=projects[slug]||''
     }
-    return a.replace('<a ',`<a data-tags="${tags}" data-words="${words}" `)
+    return a.replace('<a ',`<a data-tags="${tags}" `)
    })
   })
   html=html.replace('</body>',()=>`<script>${client}</script></body>`)
@@ -91,6 +107,13 @@ export function edit(html,path,css,client){
  // Preserve the Press Kit's 2:3 cover crop instead of the source image ratio.
  if(route==='/about')main(body=>body.replace(/<div\b[^>]*class="photos"[^>]*>[\s\S]*?<\/div>/g,
   grid=>grid.replace(/ style="aspect-ratio:auto \d+\/\d+"/g,'')))
+ if(route==='/about')main(body=>body.replace(
+  /(<h1\b[\s\S]*?<\/nav>)\s*(<figure\b[^>]*class="portrait-figure"[^>]*>[\s\S]*?<\/figure>)/,
+  '<div class="go-profile"><div class="go-intro">$1</div>$2</div>'))
+ if(route==='/about')main(body=>body.replace(
+  /(<div\b[^>]*id="works"[^>]*>\s*<h1\b[\s\S]*?<\/h1>\s*<figure\b[\s\S]*?<\/figure>)([\s\S]*?)(?=<\/div>)/,
+  '$1<div class="go-work-copy">$2</div>'))
  main(body=>news(body,route,jp))
- return html
+ if(route==='/about')main(aboutColumns)
+ return deliver(html,path,jp,route)
 }
