@@ -1,3 +1,4 @@
+import { news } from './news.mjs'
 import { encounters } from './encounters.mjs'
 import sizes from './sizes.mjs'
 const museum='https://www.hirosaki-moca.jp/exhibitions/avant-garde/'
@@ -90,5 +91,6 @@ export function edit(html,path,css,client){
  // Preserve the Press Kit's 2:3 cover crop instead of the source image ratio.
  if(route==='/about')main(body=>body.replace(/<div\b[^>]*class="photos"[^>]*>[\s\S]*?<\/div>/g,
   grid=>grid.replace(/ style="aspect-ratio:auto \d+\/\d+"/g,'')))
+ main(body=>news(body,route,jp))
  return html
 }
