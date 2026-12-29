@@ -37,6 +37,28 @@ function aboutColumns(body){
  }
  return body
 }
+const statements = {
+  "jp": [
+    "建築の終わりから、風景をつくる。",
+    "建築が増えることで形づくられてきた風景が、これからは建築が減ることでも形づくられていく。",
+    "私は、建築をどのように終わらせるかもまた、建築家の仕事であると考えている。",
+    "建築としての役割を終えた物質に、もう一度形を与える。建物の姿が忘れられ、そこに暮らした人々の記憶が途絶えた後も、かつて人がいたことを想像させるような形を。",
+    "人が暮らすための風景をつくるように、人がいなくなった後の風景をつくることはできないだろうか。"
+  ],
+  "en": [
+    "Where buildings end, landscapes begin.",
+    "Just as the addition of buildings has shaped our landscapes, their removal will increasingly shape them too.",
+    "I believe that deciding how a building comes to an end is also part of an architect’s work.",
+    "I give new form to materials that have ceased to serve their purpose in a building. Long after the building itself has been forgotten and all memory of those who lived there has faded, I want that form to evoke the presence of people who were once there.",
+    "Just as we shape landscapes for people to live in, can we shape landscapes for when they are gone?"
+  ]
+}
+function updateStatement(body,jp){
+ const [title,...paragraphs]=statements[jp?'jp':'en']
+ const content='<h2 class="lead">'+title+'</h2>'+paragraphs.map(p=>'<p>'+p+'</p>').join('')
+ return body.replace(/(<div\b[^>]*\bid="statement"[^>]*>\s*<h1\b[^>]*>[\s\S]*?<\/h1>)\s*(?:<p\b[^>]*>[\s\S]*?<\/p>\s*)+(?=<\/div>)/,
+   (_,heading)=>heading+content)
+}
 export function edit(html,path,css,client){
  path=path.replace(/\/+$/,'')||'/'
  const jp=/^\/jp(\/|$)/.test(path), base=jp?'/jp':'', route=path.slice(base.length)||'/'
@@ -114,6 +136,6 @@ export function edit(html,path,css,client){
   /(<div\b[^>]*id="works"[^>]*>\s*<h1\b[\s\S]*?<\/h1>\s*<figure\b[\s\S]*?<\/figure>)([\s\S]*?)(?=<\/div>)/,
   '$1<div class="go-work-copy">$2</div>'))
  main(body=>news(body,route,jp))
- if(route==='/about')main(aboutColumns)
+ if(route==='/about')main(body=>aboutColumns(updateStatement(body,jp)))
  return deliver(html,path,jp,route)
 }

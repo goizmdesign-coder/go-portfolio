@@ -91,3 +91,10 @@ main.about #cv .row + .internal{padding-block-start:1lh}
  main.about #cv .row+.row{margin-top:6px}
  main.about #cv .row+.internal{margin-top:0}
 }
+
+main.about #statement .lead{font-size:clamp(18px,5.5vw,30px);line-height:1.42;letter-spacing:0;font-weight:700;margin:0 0 1em}
+main.about #statement p{line-height:1.8;line-break:strict}
+@media(min-width:900px){main.about #statement .lead{font-size:clamp(24px,2.25vw,32px);margin:5px 0 26px}}
+#statement{scroll-margin-top:80px}
+@media(max-width:899px){main.about #statement{margin-block:76px 52px;scroll-margin-top:76px}main.about #statement .lead{font-size:clamp(16px,5.35vw,30px)}main.about #statement p{font-size:14px}}
+main.about #statement .lead{text-wrap:balance}
