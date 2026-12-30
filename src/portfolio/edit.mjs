@@ -157,7 +157,7 @@ export function edit(html,path,css,client){
   '$1<div class="go-work-copy">$2</div>'))
  main(body=>news(body,route,jp))
  if(route==='/about')main(body=>aboutColumns(updateStatement(body,jp)))
- const result=deliver(html,path,jp,route)
+ const result=projectLocations(deliver(html,path,jp,route),route,jp)
  if(route==='/text')return result.replaceAll('data-tags="notes"','data-tags="press"')
  return route.startsWith('/projects/')?galleryLayout(result):result
 }
@@ -199,4 +199,29 @@ function galleryLayout(html){
   }
   return start+' data-project-gallery'+gt+body+'</main>'
  })
+}
+
+function projectLocations(html,route,jp){
+ const sites={
+  'africaya-renovation':jp?'東京都荒川区町屋':'Machiya, Tokyo',
+  'architecture-complexity-mapping':jp?'東京都千代田区丸の内':'Marunouchi, Tokyo'
+ }
+ const uni=jp?'武蔵野美術大学':'Musashino Art University'
+ if(route==='/projects')return html.replace(/<a\b[^>]*class="project-row"[^>]*>[\s\S]*?<\/a>/g,row=>{
+  const key=row.match(/href="(?:\/jp)?\/projects\/([^"/]+)"/)?.[1]
+  return sites[key]?row.replace('<div>'+uni+'</div>','<div>'+sites[key]+'</div>'):row
+ })
+ const key=route.split('/').pop()
+ if(!sites[key]||route!=='/projects/'+key)return html
+ const shop=key==='africaya-renovation'
+ const prefix=(shop?'2022':'2024')+(jp?'｜':' | ')
+ html=html.replace(prefix+uni,prefix+sites[key])
+ if(shop)return html
+  .replace(/武蔵野美術大学\s*造形学部建築学科、\s*2022年設計課題\s*\/\s*出題：鈴木明ゼミ\s*\/\s*指導：Gross Studio/,'設計テーマ：鈴木明ゼミ / 指導：Gross Studio')
+  .replace(/Academic project from the\s+Department of Architecture at\s+Musashino Art University, 2022\.\s+Assignment: Akira Suzuki Seminar\.\s+Supervision: Gross Studio\./,'Design brief: Akira Suzuki Seminar / Supervision: Gross Studio')
+ const intro='東京・丸の内を対象とした、高層建築の設計提案およびリサーチプロジェクト。'
+ return html.replace('武蔵野美術大学建築学科での卒業設計として制作した、高層ビルの提案および研究プロジェクト。',intro)
+  .replaceAll('武蔵野美術大学建築学科での卒業設計。',intro)
+  .replace(/A proposal and research\s+project for high-rise\s+buildings\./,'A design proposal and research project exploring high-rise architecture in Marunouchi, Tokyo.')
+  .replace(/<p>\s*Graduation design project\s+from the Department of\s+Architecture at Musashino\s+Art University\.\s*<\/p>/,'')
 }
