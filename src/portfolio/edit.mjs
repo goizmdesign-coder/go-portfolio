@@ -15,7 +15,7 @@ const projects={
 }
 const filterButtons=labels=>labels.map(([k,l])=>`<button type="button" data-key="${k}" aria-pressed="false">${l}</button>`).join('')
 function toolbar(text,jp){
- const controls=text?filterButtons([['writing','Writing'],['talks','Talks'],['press','Press'],['notes','Research Notes']]):
+ const controls=text?filterButtons([['writing','Writing'],['talks','Talks'],['press','Press']]):
  `<div class="go-categories">${filterButtons([['','All'],['art','Art'],['exhibition','Exhibitions'],['architecture','Architecture & Space'],['research','Research']])}</div>`
  return `<div class="go-tools" role="group" aria-label="${jp?'絞り込み':'Filters'}">${controls}<output hidden class="go-status" aria-live="polite"></output></div>`
 }
@@ -158,6 +158,7 @@ export function edit(html,path,css,client){
  main(body=>news(body,route,jp))
  if(route==='/about')main(body=>aboutColumns(updateStatement(body,jp)))
  const result=deliver(html,path,jp,route)
+ if(route==='/text')return result.replaceAll('data-tags="notes"','data-tags="press"')
  return route.startsWith('/projects/')?galleryLayout(result):result
 }
 

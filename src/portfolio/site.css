@@ -112,3 +112,28 @@ main.about #statement .lead{text-wrap:balance}
  main[data-project-gallery] .photo-pair > :is(img,figure){width:100%;margin:0;min-width:0}
  main[data-project-gallery] .photo-pair img{display:block;width:100%;height:auto;margin:0}
 }
+
+@media (min-width:900px){
+ body{--reading:clamp(15px,calc(7px + .625vw),18px);--caption:calc(var(--reading) - 2px);--sub:calc(var(--reading) + 1px)}
+ body header.site-header a,body footer.go-store a,body section.go-on,main.about nav.jump a,main.about .inquiries a.mail,main[data-project-gallery] :is(.go-more summary,.video-wrapper a,.go-related,.related-project p){font-size:var(--reading)!important}
+ main.about :is(.go-intro,#statement,#cv,#works,#press,#contact) h1{font-size:clamp(36px,3.75vw,64px)}
+ main.about #statement .lead{font-size:clamp(24px,2.1vw,36px);text-wrap:balance}
+ main[data-project-gallery] h1{font-size:clamp(44px,4.375vw,76px);text-wrap:balance;overflow-wrap:anywhere}
+ main.about :is(figcaption,small),main[data-project-gallery] :is(figcaption,li time,.related-project h2){font-size:var(--caption)!important}
+ main[data-project-gallery] .related-project a{font-size:calc(var(--reading) + 3px)}
+ body .work-media .work-title{font-size:var(--sub);line-height:1.15}
+ main.go-work > h2{font-size:var(--sub)}
+
+ main:is(.archive,.project-list) :is(.go-tools,.go-tools button,.go-status,.project-row,.project-row div,.entry,.entry span,.entry strong){font-size:var(--reading);line-height:1.5}
+ html body main:is(.project-list,.archive,.archive[aria-label]){width:100%;max-width:var(--portfolio-width)!important;margin-inline:auto;box-sizing:border-box}
+ main.project-list{container-type:inline-size}
+ main.project-list a.project-row{grid-template-columns:1.46fr .96fr 1.12fr 5.5em;column-gap:1.3%;font-size:min(var(--reading),1.33cqi)}
+ main.project-list a.project-row div{font-size:inherit;white-space:nowrap;letter-spacing:0}
+ @media(min-width:1280px){body main.archive .entries{grid-template-columns:repeat(4,minmax(0,1fr))}}
+ main.archive .entry strong{text-wrap:balance}
+
+ main.about .go-intro p,main.about #works .go-work-copy,main.about .go-section-copy,
+ main[data-project-gallery] > :is(p,dl,ol,ul),main.go-work > h2{font-size:var(--reading)}
+ main.about h2:not(.lead){font-size:calc(var(--reading) + 1px)}
+ main[data-project-gallery] > p{line-height:1.65}
+}
