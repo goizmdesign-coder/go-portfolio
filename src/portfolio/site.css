@@ -65,10 +65,14 @@ main.project-list .go-tools{align-items:flex-start;column-gap:18px}
 .go-profile,.go-intro,.go-work-copy,.go-section-copy{display:contents}
 main.about #cv .row + .internal{padding-block-start:1lh}
 @media(min-width:900px){
- main.about{max-width:1200px;--about-heading:clamp(42px,4.8vw,60px);--about-space:clamp(64px,6vw,84px)}
+ :root{--portfolio-width:clamp(1200px,90vw,1536px)}
+ header.site-header{width:100%;max-width:var(--portfolio-width);margin-inline:auto}
+ header.site-header a{font-size:15px}
+ main.about :is(.go-intro,.go-section-copy,.go-work-copy) p{max-width:55em}
+ main.about{max-width:var(--portfolio-width);--about-heading:clamp(42px,4.8vw,60px);--about-space:clamp(96px,8vw,136px)}
  main.about > :is(.go-profile,#statement,#cv,#works,#press,#contact){
-  width:100%;max-width:1200px;margin:var(--about-space) auto;display:grid;
-  grid-template-columns:minmax(0,33fr) minmax(0,67fr);column-gap:clamp(40px,5vw,72px);align-items:start
+  width:100%;max-width:var(--portfolio-width);margin:var(--about-space) auto;display:grid;
+  grid-template-columns:minmax(0,33fr) minmax(0,67fr);column-gap:clamp(45px,5vw,96px);align-items:start
  }
  main.about > .go-profile{margin-top:44px}
  main.about .go-profile .portrait-figure{grid-area:1/1;margin:0;width:100%}
@@ -98,3 +102,13 @@ main.about #statement p{line-height:1.8;line-break:strict}
 #statement{scroll-margin-top:80px}
 @media(max-width:899px){main.about #statement{margin-block:76px 52px;scroll-margin-top:76px}main.about #statement .lead{font-size:clamp(16px,5.35vw,30px)}main.about #statement p{font-size:14px}}
 main.about #statement .lead{text-wrap:balance}
+
+@media(min-width:601px){main.about #contact p:has(> a[href="#"]){display:none}}
+.photo-pair{display:contents}
+@media(min-width:900px){
+ main[data-project-gallery]{width:100%;max-width:var(--portfolio-width);margin-inline:auto}
+ main[data-project-gallery] > :is(p,dl,ul,ol){max-width:none}
+ main[data-project-gallery] .photo-pair{display:grid;gap:clamp(12px,1.25vw,24px);margin-bottom:clamp(12px,1.25vw,24px);align-items:start}
+ main[data-project-gallery] .photo-pair > :is(img,figure){width:100%;margin:0;min-width:0}
+ main[data-project-gallery] .photo-pair img{display:block;width:100%;height:auto;margin:0}
+}

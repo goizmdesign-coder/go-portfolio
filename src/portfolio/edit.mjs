@@ -59,6 +59,28 @@ function updateStatement(body,jp){
  return body.replace(/(<div\b[^>]*\bid="statement"[^>]*>\s*<h1\b[^>]*>[\s\S]*?<\/h1>)\s*(?:<p\b[^>]*>[\s\S]*?<\/p>\s*)+(?=<\/div>)/,
    (_,heading)=>heading+content)
 }
+function revolve(body,jp){
+ const archive='https://denonken.com/archives/revolve/'
+ const link=label=>`<a href="${archive}" target="_blank" rel="noopener noreferrer">${label} ↗︎</a>`
+ const paragraphs=jp?[
+  `「R/EVOLVE」は、武蔵野美術大学電子音楽研究会（電音研）による${link('第2回研究発表会')}である。`,
+  '電音研では、音楽、映像、空間設計の三つの視点から、クラブでの体験を探ってきた。私たちがこれまでの発表で試みてきたのは、ステージを会場の中央に置き、観客が演者を取り囲み、どの方向からでも演奏を見られるようにすることだった。',
+  '「R/EVOLVE」では、演者を囲む観客を、さらに映像と音で囲んだ。会場に沿って弧を描くスクリーンは、全長約21m、アスペクト比は7:1。中央のステージに目を向けると、演者の向こうにいる観客の姿も、その背後を流れる映像とともに視界に入る。',
+  '泉田は空間設計の大部分を手がけ、施工をリードした。DJやVJを含む電音研の多くのメンバーとともに、ステージと曲面スクリーンを組み上げた。'
+ ]:[
+  `R/EVOLVE was the ${link('second research showcase')} of the Electronic Music Research Society (EMS) at Musashino Art University. We held it in the basement of Building 9.`,
+  'At EMS, we explored the experience of being in a club through music, moving images and spatial design. In earlier events, we had moved the stage to the centre of the room so that the audience could gather around the performers on all sides.',
+  'For R/EVOLVE, we surrounded the audience in turn with sound and moving images. A curved screen stretched some 21 metres around the room, with an aspect ratio of 7:1. Looking towards the stage, you could see other people in the audience beyond the performers, set against the images moving across the screen.',
+  'Go Izumita was responsible for most of the spatial design and led the construction. He built the stage and curved screen together with many other EMS members, including DJs and VJs.'
+ ]
+ const date=jp?'2023.10.27 – 10.29｜武蔵野美術大学 9号館地下1階':'27–29 October 2023 | Musashino Art University, Building 9, B1'
+ const credits='<p lang="en"><strong>Photo Credits</strong></p><p lang="en">Rei Sato / Taishi Tani</p>'
+ const photos=[...body.matchAll(/<img\b[^>]*>/gi)]
+ const first=photos[0],next=photos[1],start=body.indexOf('</h1>')+5
+ if(!first||!next||start<5)throw Error('R/EVOLVE: check source markup')
+ return body.slice(0,start)+'<p>'+date+'</p>'+first[0]+paragraphs.map(p=>'<p>'+p+'</p>').join('')+credits+body.slice(next.index)
+}
+
 export function edit(html,path,css,client){
  path=path.replace(/\/+$/,'')||'/'
  const jp=/^\/jp(\/|$)/.test(path), base=jp?'/jp':'', route=path.slice(base.length)||'/'
@@ -97,9 +119,7 @@ export function edit(html,path,css,client){
  if(route==='/about')main(b=>b.replace(/(<h2[^>]*>\s*v\s*)Texture Displaced/i,`$1<a href="${work}">Texture Displaced</a>`))
  if(route.startsWith('/projects/'))main(body=>{
   body=body.replace(/(<p\b[^>]*>\s*)(Members\s*\/\s*Credits|Exhibition|Support|Photo Credits|Photos?|Credits)(\s*<\/p>)/gi,'$1<strong>$2</strong>$3')
-  if(route==='/projects/revolve'&&!body.includes('Photo Credits')){
-   body=body.replace(/(<\/p>\s*)(?=<img\b)/i,'$1<p lang="en"><strong>Photo Credits</strong></p> <p lang="en">ReiSato / TaishiTani</p> ')
-  }
+  if(route==='/projects/revolve')body=revolve(body,jp)
   if(!body.includes('<strong>Photo Credits</strong>')){
    body=body.replace(/<p\b[^>]*>\s*(?:Exhibition )?Photo(?:graphy)?(?:\s*:\s*| by )[^<]+<\/p>/i,
     credit=>'<p lang="en"><strong>Photo Credits</strong></p>'+credit)
@@ -137,5 +157,45 @@ export function edit(html,path,css,client){
   '$1<div class="go-work-copy">$2</div>'))
  main(body=>news(body,route,jp))
  if(route==='/about')main(body=>aboutColumns(updateStatement(body,jp)))
- return deliver(html,path,jp,route)
+ const result=deliver(html,path,jp,route)
+ return route.startsWith('/projects/')?galleryLayout(result):result
+}
+
+// Group only adjacent photographs, leaving the lead image, captions and disclosure in place.
+function galleryLayout(html){
+ return html.replace(/(<main\b[^>]*)(>)([\s\S]*?)<\/main>/i,(_,start,gt,body)=>{
+  const shots=[...body.matchAll(/<figure\b[^>]*>[\s\S]*?<\/figure>|<img\b[^>]*>/gi)].filter(m=>/<img\b/i.test(m[0]))
+  const grouped=[]
+  for(const shot of shots.slice(1)){
+   const last=grouped.at(-1)?.at(-1)
+   if(!last||body.slice(last.index+last[0].length,shot.index).trim())grouped.push([])
+   grouped.at(-1).push(shot)
+  }
+  for(const run of grouped.reverse()){
+   const ratios=run.map(([tag])=>{
+    const pair=tag.match(/aspect-ratio:\s*(?:auto\s*)?([\d.]+)\s*\/\s*([\d.]+)/i)
+    return pair?Number(pair[1])/Number(pair[2]):1.5
+   })
+   const n=run.length,cost=Array(n+1).fill(Infinity),take=[]
+   cost[n]=0
+   // Prefer similar row heights, keeping the original order and avoiding lone images.
+   for(let i=n-1;i>=0;i--){
+    for(const count of [2,3]){
+     if(i+count>n)continue
+     const sum=ratios.slice(i,i+count).reduce((a,b)=>a+b,0)
+     const score=cost[i+count]+Math.log(sum/2.85)**2+(count===3?0.025:0)
+     if(score<cost[i]){cost[i]=score;take[i]=count}
+    }
+   }
+   let rows=''
+   for(let i=0;i<n;){
+    const len=take[i]||1
+    const cols=ratios.slice(i,i+len).map(r=>'minmax(0,'+r+'fr)').join(' ')
+    rows+='<div class="photo-pair" style="grid-template-columns:'+cols+'">'+run.slice(i,i+len).map(m=>m[0]).join(' ')+'</div>'
+    i+=len
+   }
+   body=body.slice(0,run[0].index)+rows+body.slice(run.at(-1).index+run.at(-1)[0].length)
+  }
+  return start+' data-project-gallery'+gt+body+'</main>'
+ })
 }
